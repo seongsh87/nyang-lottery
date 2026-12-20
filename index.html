@@ -437,18 +437,47 @@ button.dangerLink{color:#bc3562;text-decoration:underline;text-underline-offset:
 #ticket.fancy .maxprize{background:#321948;box-shadow:0 .4cqw hsl(var(--hue) 71% 52%)}
 #ticket.fancy #pickType{background:hsl(var(--hue) 52% 22%)}
 #ticket[data-kind="15"] .maxprize{left:13%}
-.levelPanel{border:2px solid #50257c;border-radius:21px;padding:17px;background:radial-gradient(ellipse at 32% 0%,#965de9,#4c2599 58%,#391b69);color:white;font-size:.97em}
-.levelTop,.bundleCard,.winBanner{display:flex;align-items:center;justify-content:center;text-align:left;gap:.95em}
-.levelTop>svg,.bundleCard>svg,.winBanner>svg{width:21%;height:auto}
-.levelTop h3,.winBanner h3,.bundleCard h3{font-size:1.7em;color:#ffea79;letter-spacing:-.035em}
-.levelTop small{color:#e5cdff;font-size:.88em}
-.levelTop b{font-size:.95em}
-.incomeLine{background:#26094880;padding:.57em .4em;border-radius:11px;text-align:center;margin:.95em 0;font-size:.93em}
-.levelPanel .bar{background:#28104d;height:.7em}
-.levelPanel .btn{margin-top:.88em;font-size:1.08em}
-.levelPanel .btn:disabled{border-color:#9a78bf;background:#dfd3f6;color:#5d3b8b}
-.lvlGift{display:flex;align-items:center;justify-content:center;gap:.35em;margin-top:.6em;font-size:.93em}
-.lvlGift .loot{margin:0 .15em}
+.bundleCard,.winBanner{display:flex;align-items:center;justify-content:center;text-align:left;gap:.95em}
+.bundleCard>svg,.winBanner>svg{width:21%;height:auto}
+.winBanner h3,.bundleCard h3{font-size:1.7em;color:#ffea79;letter-spacing:-.035em}
+/* 집사 레벨 업 */
+dialog[data-scene=growth]{width:min(458px,94vw)}
+[data-scene=growth] .body{padding:1.24em 1.36em .52em;gap:1em;text-align:center;font-size:clamp(14px,4vw,17px)}
+.levelHero{display:flex;align-items:center;justify-content:center;gap:.64em;background:repeating-conic-gradient(from 3deg at 16% 57%,#ffffff0a 0 11deg,transparent 11deg 22deg),linear-gradient(122deg,#9059e5,#4d22a0);padding:.6em .4em;border:2px solid #41176e;border-radius:1.15em;color:white;text-shadow:0 2px #48148f}
+.levelHero>svg:first-child{width:20%;height:auto;max-height:4.5em;filter:drop-shadow(0 3px 0 #34085250)}
+.levelHero span{font-size:1.36em}
+.levelHero>.ico{width:1em;color:#ebd6ff}
+.levelHero strong{font-size:1.93em;color:#ffec78;letter-spacing:-.05em}
+.levelBenefit{line-height:1.45}
+.levelBenefit h3,.levelGifts,.levelGifts span,.levelFunds .between span{display:flex;align-items:center;justify-content:center;gap:.32em}
+.levelBenefit h3{font-size:1.35em}
+.levelBenefit h3 .ico{color:#793ac8}
+.levelBenefit p{margin:.24em auto 0;font-weight:700;color:#59426c}
+.levelBenefit p .ico{margin-right:.3em}
+.levelGifts{margin-top:.52em;color:#653996;font-size:.92em;gap:1em}
+.levelGifts .ico{width:1.45em;height:1.45em}
+.levelFunds{padding-top:.95em;border-top:2px dashed #dfd0e6}
+.levelFunds .between{font-size:.95em;color:#624678}
+.levelFunds .bar{height:.72em;background:#ebe0f3;box-shadow:inset 0 1px 2px #3817681c}
+.levelFunds .bar i{background:linear-gradient(#59eab4,#1ec494);border:1px solid #209e80}
+.levelFunds p{margin-top:.66em;font-size:1.09em}
+.levelFunds b{color:#762abb}
+[data-scene=growth] .btn.wide{font-size:1.14em;min-height:50px}
+.rewardLink{margin-top:-.4em;min-height:42px;color:#624381;font-size:.94em}
+.rewardLink .ico{width:.87em}
+.levelSuccess{background:#d8f8e8;color:#125b49;border-radius:.85em;padding:.62em .3em;line-height:1.38;font-size:.94em;animation:pop .32s}
+@media(max-width:374px),(max-height:660px){
+ [data-scene=growth] .body{gap:.79em;padding:.85em .98em .34em;font-size:14px}
+ .levelHero{padding:.32em}
+ .levelHero>svg:first-child{max-height:3.6em}
+ .levelFunds{padding-top:.68em}
+ .levelFunds p{margin-top:.52em}
+ .levelGifts{margin-top:.35em}
+}
+.rewardTabs{border-radius:15px;border:0}
+.rewardTabs button{min-height:38px}
+#hint .levelShortcut{color:#ffec7b;text-shadow:0 1px #351379;min-height:36px;margin:-10px 0;text-decoration:underline;text-underline-offset:.24em}
+#hint .levelShortcut .ico{width:.78em;transform:none}
 .mile .itemArt .ico{color:#814bc8}
 .mile>.ico{color:#88779e}
 .mile.later:not(.goldRow){background:#f7f2ff}
@@ -517,12 +546,10 @@ button.dangerLink{color:#bc3562;text-decoration:underline;text-underline-offset:
  .play .cost{font-size:.86em;padding:.12em .35em}
  #hint{font-size:3.32cqw}
  #hint .loot{margin-left:.15em}
- .levelPanel{padding:13px}
- .levelTop h3,.winBanner h3,.bundleCard h3{font-size:1.49em}
+ .winBanner h3,.bundleCard h3{font-size:1.49em}
 }
 @media(max-width:370px){
  .bulk .ico{display:none}
- .incomeLine{font-size:.86em}
  .mile .itemArt{width:2.25em}
  .profileCard .between{font-size:.92em}
  #growth{font-size:3.16vw}
@@ -612,6 +639,11 @@ button.dangerLink{color:#bc3562;text-decoration:underline;text-underline-offset:
  .training{padding:.73em}
  .training .skillTitle{font-size:1em}
 }
+.actions .bag{flex-direction:column;gap:0}
+.actions .bag [data-icon]{width:1.65em;height:1.65em}
+.actions .bag small{margin:0;font-size:.76em}
+.actions .play:has(.cost){gap:.38em}
+.actions .play small{font-size:.72em}
 </style>
 </head>
 <body>
@@ -622,7 +654,7 @@ button.dangerLink{color:#bc3562;text-decoration:underline;text-underline-offset:
 <button class="profile glass" data-go="profile" aria-label="내 프로필과 복권 기록">
 <span id="portrait"></span><span class="profile-copy"><span class="identity"><b id="level"></b><span id="nick"></span></span><span class="progress"><i id="exp"></i></span></span>
 </button>
-<button id="growth" data-go="growth" aria-label="코인으로 레벨 업 및 해금 목록"></button>
+<button id="growth" data-go="growth" aria-label="집사 레벨 업"></button>
 <div class="wallet">
 <button data-go="exchange" class="currency glass" aria-label="코인 교환소"><span data-icon="coin"></span><b id="money"></b><span class="plus">+</span></button>
 <button data-go="exchange" class="currency glass" aria-label="보석 교환소"><span data-icon="gem"></span><b id="jewels"></b><span class="plus">+</span></button>
@@ -655,12 +687,12 @@ button.dangerLink{color:#bc3562;text-decoration:underline;text-underline-offset:
 </div>
 </article>
 <div class="actions">
-<button class="large bag" data-go="bag" aria-label="내 가방" title="내 가방"><span data-icon="bag"></span><span id="bagcount"></span></button>
+<button class="large bag" data-go="bag" aria-label="내 가방" title="내 가방"><span data-icon="bag"></span><span id="bagcount"></span><small>가방</small></button>
 <button id="skillsBtn" class="large learn" data-go="skills" aria-label="긁기 기술 강화"><span data-icon="scraper"></span><span>긁기 기술<small id="brushLv"></small></span></button>
 <button class="large bulk" id="bulk" data-go="batch"></button>
 <button class="large play" id="play" data-action="play"></button>
 </div>
-<div id="hint"></div>
+<div id="hint" aria-live="polite" aria-atomic="true"></div>
 </div>
 <nav class="side right" id="right" aria-label="고양이와 상점"></nav>
 </main>
@@ -1462,27 +1494,34 @@ function chromeUI(){
  $('left').children[1].classList.toggle('dot',missions.some((_,i)=>canClaim(i,true))||(G.day.claims.length===4&&!G.day.bonus));
  $('left').children[2].classList.toggle('dot',badges.some((_,i)=>canClaim(i,false)));
 }
+function playHint(){
+ const c=G.card;
+ if(c.open){
+  const left=c.cells.filter((_,i)=>!(c.open&(1<<i))).length;
+  return chargeLine()+icon('hand')+'<b>'+left+'칸</b> 더 긁으면 결과가 나와요!';
+ }
+ return chargeLine()+(c.kind>=3?icon(types[c.kind].symbol)+specialHint(c.kind):icon('hand')+'은색 칸을 누르거나 문질러 보세요!');
+}
 function updateResult(){
  const c=G.card,done=completed(c);
  const pawprint=svg(paw('#bc85ed','none'));
  $('serial').textContent='NO. '+String(c.no).padStart(6,'0');
- let text='<b>같은 그림 3개</b>가 나오면 당첨!',hint=c.kind>=3?icon(types[c.kind].symbol)+specialHint(c.kind):icon('hand')+'은색 칸을 문질러 복권을 긁어보세요!';
+ let text='<b>같은 그림 3개</b>가 나오면 당첨!',hint=done?'':playHint();
  const locked=G.level<2&&!done;
  $('play').classList.toggle('blocked',locked);
- let caption=locked?icon('lock')+'<span>한 번에 긁기<small>Lv. 2 해금</small></span>':icon('fast')+'한 번에 긁기';
+ let caption=locked?icon('lock')+'<span>한 번에 긁기<small>Lv. 2부터</small></span>':icon('fast')+'한 번에 긁기';
  if(done){
   const w=winningId(c.cells);
   [...board.children].forEach((el,i)=>{el.classList.toggle('match',c.cells[i]===w);el.classList.toggle('dim',w>=0&&c.cells[i]!==w)});
   text=c.prize?'<b>'+money(c.prize)+' 코인 당첨!</b> 축하해요!':c.refund?'<b>안심 방패 발동!</b> 100 코인 환급':'아쉽지만 이번엔 꽝이에요!';
   hint='긁기 수입 +'+money(c.extra)+' 코인'+(c.roll?' · 주사위 '+c.roll+'배 추가':'')+(c.minutes?' · 탐험 단축':'')+loot(c.loot);
-  if(G.level===1&&G.res.coin>=levelCost(1))hint='수입 +'+money(c.extra)+' 코인 · 위의 <b>레벨 업</b>을 눌러보세요!';
-  const nextLabel=types[G.kind].name+' '+formats[G.size].count+'칸 ';
-  caption=nextLabel+'<span class="cost">'+(G.res.ticket?icon('ticket')+'무료':G.res.coin>=100?icon('coin')+'100':icon('ticket')+'지원')+'</span>';
+  const nextLabel='<span>다음 복권<small>'+types[G.kind].name+' · '+formats[G.size].count+'칸</small></span>';
+  caption=nextLabel+'<span class="cost">'+(G.res.ticket||G.res.coin<100?icon('ticket')+'무료':icon('coin')+'100')+'</span>';
  }
  $('play').innerHTML=caption;$('play').disabled=!!auto;
  $('message').innerHTML=pawprint+text+pawprint;
- if(!done&&G.ranks.bolt)hint=chargeLine()+hint;
  if(done&&c.handCoins)hint='긁기 수입 +'+money(c.extra)+' · 손끝 +'+c.handCoins+' 포함'+(c.roll?' · ×'+c.roll:'')+loot(c.loot);
+ if(done&&G.level===1&&G.res.coin>=levelCost(1))hint='수입 +'+money(c.extra)+'코인 · '+go('growth','레벨 업 하러 가기 '+icon('right'),'levelShortcut');
  board.classList.toggle('finished',done);
  $('hint').innerHTML=hint;
 }
@@ -1618,7 +1657,7 @@ function openOne(i,manual=false){
  save();
  if(!result){
   if(!completed(G.card)){
-   if(!auto&&G.ranks.bolt)updateResult();
+   if(!auto)$('hint').innerHTML=playHint();
    sound('open');
   }
   return;
@@ -1761,7 +1800,7 @@ function init(){
 }
 const headings={
  skills:['scraper','긁기 기술'],
- growth:['up','레벨 업'],batch:['stack','묶음 긁기'],batchResult:['stack','묶음 결과'],
+ growth:['up','레벨 업'],rewards:['medal','레벨별 보상'],received:['medal','레벨별 보상'],batch:['stack','묶음 긁기'],batchResult:['stack','묶음 결과'],
  types:['ticket','복권 고르기'],
  day:['day','출석부'],quest:['quest','오늘의 미션'],awards:['awards','업적'],gacha:['gacha','냥이 뽑기'],
  odds:['gacha','뽑기 확률'],draws:['gacha','최근 뽑기'],draw:['gacha','뽑기 결과'],cats:['cats','냥이 도감'],detail:['cats','고양이 정보'],
@@ -1786,10 +1825,10 @@ let selectedSkill='width';
 function techniqueView(){
  const key=selectedSkill,t=techniques[key],n=G.ranks[key];
  const locked=G.level<t.at,fee=rankPrice(key),atMax=n>=t.cap;
- const before=skillValue(key),after=skillValue(key,n+1);
- const cost=locked?go('growth','집사 Lv. '+t.at+'에서 열기','btn wide violet'):
+ const before=n?skillValue(key):'배우면',after=skillValue(key,n+1);
+ const cost=locked?go('growth','집사 레벨 올리기','btn wide violet'):
  atMax?button('최고 단계 달성','train',key,'btn wide',true):
- button((n?'강화':'배우기')+' '+quantity('coin',fee),'train',key,'btn wide',G.res.coin<fee);
+ button(icon('coin')+money(fee)+'코인으로 '+(n?'강화':'배우기'),'train',key,'btn wide',G.res.coin<fee);
  const cards=abilityKeys.map(k=>{
   const spec=techniques[k],rank=G.ranks[k],lock=G.level<spec.at;
   return `<button class="discipline ${lock?'waiting':''}" data-action="focusSkill" data-arg="${k}" aria-pressed="${k===key}">
@@ -1800,12 +1839,12 @@ function techniqueView(){
   const size=skillEffect('width'),claws=skillEffect('claw');
   art=`<span class="sample" style="--sample:${size*.24}%;--rim:${size*.24*claws/100}%"><i></i><i></i><i></i>${icon('coin')}</span>`;
  }
- return '<div class="between school"><strong>원하는 기술을 눌러보세요</strong>'+quantity('coin',G.res.coin)+'</div>'+
- '<div class="training"><div class="demo">'+art+'</div><div class="txt"><div class="skillTitle">'+t.name+' '+tag(locked?'잠김':n?'Lv. '+n:'미습득')+'</div>'+
+ return '<div class="between school"><strong>강화할 기술을 고르세요</strong>'+quantity('coin',G.res.coin)+'</div>'+
+ '<div class="training"><div class="demo">'+art+'</div><div class="txt"><div class="skillTitle">'+t.name+' '+tag(locked?'집사 Lv. '+t.at+'부터':n?'Lv. '+n:'배우기 전')+'</div>'+
  '<div class="values">'+before+(atMax?'':' <span>→</span> <strong>'+after+'</strong>')+'</div></div><div class="skillInfo">'+t.detail+'</div>'+
  cost+(!locked&&!atMax&&fee>G.res.coin?'<small class="shortfall">'+money(fee-G.res.coin)+'코인 더 필요해요</small>':'')+'</div>'+
  '<div class="skillsGrid">'+cards+'</div>'+
- txt('각 기술은 코인으로 따로 강화해요. 배운 기술은 장착 없이 함께 적용돼요.');
+ txt('배운 기술은 모두 자동으로 적용돼요.');
 }
 function trainSkill(k){
  if(scene!=='skills'||k!==selectedSkill||performance.now()-lastPaidAt<360)return;
@@ -1818,47 +1857,67 @@ function trainSkill(k){
  area.setAttribute('role','status');
 }
 const maxLevel=()=>G.level>=99;
-function growthText(){
- const next=nextUnlock(G.level);
- return next?'Lv. '+next.lv+' '+next.name:'Lv. 99 냥신의 왕관';
-}
+const levelFeatures=lv=>unlocks.filter(q=>q.lv===lv);
 function incomeSummary(){
- const moneyReady=maxLevel()||G.res.coin>=levelCost(G.level);
- $('growth').classList.toggle('ready',moneyReady);
- $('growth').innerHTML='<span class="ahead">'+icon(maxLevel()?'royal':nextUnlock(G.level).icon)+growthText()+'</span><span class="raise">'+icon('up')+(maxLevel()?'성장 기록':'레벨 업 '+quantity('coin',levelCost(G.level)))+'</span>';
- $('exp').style.width=(maxLevel()?100:Math.min(100,G.res.coin*100/levelCost(G.level)))+'%';
+ const fee=levelCost(G.level),ready=G.res.coin>=fee;
+ const next=levelFeatures(G.level+1).find(q=>!q.ability);
+ const goal=maxLevel()?'Lv. 99 최고 레벨':'Lv. '+(G.level+1)+' '+(next?.name||'한 장당 +4코인');
+ const label=maxLevel()?'성장 기록':ready?'레벨 업 가능!':'레벨 업 '+quantity('coin',fee);
+ $('growth').classList.toggle('ready',ready);
+ $('growth').innerHTML='<span class="ahead">'+icon(maxLevel()?'royal':next?.icon||'coin')+goal+'</span><span class="raise">'+icon('up')+label+'</span>';
+ $('growth').setAttribute('aria-label',maxLevel()?'최고 레벨 달성, 성장 기록 보기':goal+' · 레벨 업 '+(ready?'가능':money(fee-G.res.coin)+'코인 부족'));
+ $('exp').style.width=(ready?100:G.res.coin*100/fee)+'%';
  const blocked=G.level<4;
- $('bulk').innerHTML=(blocked?icon('lock'):icon('stack'))+'<span>묶음 긁기<small>'+(blocked?'Lv. 4 해금':'최대 '+batchLimit(G.level)+'장')+'</small></span>';
+ $('bulk').innerHTML=(blocked?icon('lock'):icon('stack'))+'<span>묶음 긁기<small>'+(blocked?'Lv. 4부터':'최대 '+batchLimit(G.level)+'장')+'</small></span>';
  $('bulk').classList.toggle('blocked',blocked);
 }
-function upgradePanel(){
- const current=G.level,fee=levelCost(current),ready=G.res.coin>=fee,inc=baseIncome(current);
- const list=unlocks.filter(u=>u.lv===current+1);
- const nextDesc=list.length?list.map(u=>u.name).join(' · ')+' 해금':'기본 수입 +4코인 · 당첨금 +2%p';
- return '<div class="levelPanel">'+
- '<div class="levelTop">'+cat(G.active,true)+'<div><small>집사 레벨</small><h3>Lv. '+current+(maxLevel()?' · 최고 레벨':' → Lv. '+(current+1))+'</h3><b>'+(maxLevel()?'모든 성장 보상을 열었어요!':nextDesc)+'</b></div></div>'+
- '<div class="incomeLine">한 장 기본 수입 '+quantity('coin',inc)+'　·　당첨금 +'+levelRate(current)+'%</div>'+
- (maxLevel()?'<div class="incomeLine">왕관 보너스까지 '+(5-G.haloCount)+'장</div>':
- '<div class="between"><span>보유 코인</span><b>'+money(G.res.coin)+' / '+money(fee)+'</b></div>'+bar(G.res.coin,fee)+
- button(ready?quantity('coin',fee)+' 써서 레벨 업':quantity('coin',fee-G.res.coin)+' 더 모으면 레벨 업','levelup','','btn wide',!ready)+
- '<div class="lvlGift">레벨 업 선물 '+loot(levelReward(current+1))+'</div>')+'</div>';
+function levelPreview(lv){
+ const list=levelFeatures(lv),main=list.find(q=>!q.ability);
+ const gift=levelReward(lv);
+ const title=main?main.name+(main.item?' 1개':''):'한 장당 4코인 더!';
+ const detail=main?.desc||'기본 수입이 '+baseIncome(lv-1)+'코인에서 '+baseIncome(lv)+'코인으로 올라요.';
+ const more=list.filter(q=>q!==main).map(q=>'<p>'+icon(q.icon)+q.name+(q.ability?'도 배울 수 있어요.':'도 받아요.')+'</p>').join('');
+ return '<div class="levelBenefit"><h3>'+icon(main?.icon||'coin')+title+'</h3><p>'+detail+'</p>'+more+
+  '<div class="levelGifts"><span>'+icon('gem')+'보석 '+gift.gem+'개</span>'+(gift.fish?'<span>'+icon('fish')+'황금 생선 '+gift.fish+'개</span>':'')+'</div></div>';
+}
+function growthView(){
+ const lv=G.level,fee=levelCost(lv),balance=G.res.coin,ready=balance>=fee;
+ const link=go('rewards','레벨별 보상 보기 '+icon('right'),'rewardLink');
+ const hero='<div class="levelHero">'+cat(G.active,true);
+ if(maxLevel()){
+  return hero+'<strong>Lv. 99</strong> 최고 레벨 달성!</div>'+
+   '<div class="levelBenefit"><h3>'+icon('halo')+'냥신의 왕관</h3><p>복권 5장마다 9,999코인을 더 받아요.</p>'+
+   '<div class="levelGifts">다음 보너스까지 '+(5-G.haloCount)+'장 남았어요</div></div>'+
+   button('냥신 복권 고르기','gotoKind',types.length-1,'btn wide')+link;
+ }
+ const status=ready?'레벨 업 후 <b>'+money(balance-fee)+'코인</b>이 남아요':'<b>'+money(fee-balance)+'코인</b>이 더 필요해요';
+ return hero+'<span>Lv. '+lv+'</span>'+icon('right')+'<strong>Lv. '+(lv+1)+'</strong></div>'+
+  levelPreview(lv+1)+
+  '<div class="levelFunds"><div class="between"><span>'+icon('coin')+'보유 '+money(balance)+'</span><span>필요 '+money(fee)+'</span></div>'+
+   bar(balance,fee)+'<p>'+status+'</p></div>'+
+  (ready?button(icon('coin')+money(fee)+'코인으로 레벨 업','levelup',lv,'btn wide'):
+   button(icon('ticket')+'복권 긁으러 가기','close','','btn wide'))+link;
 }
 function unlockRow(q){
  const taken=q.lv<=G.level;
- let action=taken?(q.ability?button('강화','skillLink',q.ability,'btn small soft'):q.kind!=null?button('고르기','gotoKind',q.kind,'btn small soft'):q.go?go(q.go,q.go==='bag'?'가방':q.go==='types'?'고르기':'열기','btn small soft'):tag('해금')):icon('lock');
+ let action=taken?(q.ability?button(G.ranks[q.ability]?'강화':'배우기','skillLink',q.ability,'btn small soft'):q.kind!=null?button('고르기','gotoKind',q.kind,'btn small soft'):q.go?go(q.go,q.go==='bag'?'가방':q.go==='types'?'고르기':'열기','btn small soft'):tag('사용 중')):icon('lock');
  return row(icon(q.icon),tag('Lv. '+q.lv)+' '+q.name,q.desc,action,'mile '+(!taken?'later ':'')+(q.lv===nextUnlock(G.level)?.lv?'goldRow':''));
 }
-function growthView(){
- const past=unlocks.filter(q=>q.lv<=G.level).reverse(),future=unlocks.filter(q=>q.lv>G.level);
- return upgradePanel()+go('skills',icon('scraper')+'긁기 기술 강화','btn soft')+txt('코인을 써야 레벨이 올라요. 새 아이템은 해금할 때 한 개씩 가방에 들어와요.')+
- (past.length?'<div class="between"><strong>최근 해금</strong>'+tag(past.length+' / '+unlocks.length)+'</div>'+past.slice(0,2).map(unlockRow).join(''):'')+
- (future.length?'<div class="between"><strong>다음 해금</strong>'+tag('최대 Lv. 99')+'</div>'+future.map(unlockRow).join(''):'')+
- (past.length>2?'<strong>이전에 열린 기능</strong>'+past.slice(2).map(unlockRow).join(''):'');
+function rewardsView(which){
+ const received=which==='received'||maxLevel();
+ const list=unlocks.filter(q=>received?q.lv<=G.level:q.lv>G.level);
+ if(received)list.reverse();
+ const filters=G.level>1&&!maxLevel()?'<div class="tabs rewardTabs">'+
+  go('rewards','다음 보상',received?'':'selected')+go('received','받은 보상',received?'selected':'')+'</div>':'';
+ return '<div class="between"><strong>현재 Lv. '+G.level+'</strong>'+go('growth',icon('up')+(maxLevel()?'성장 기록':'레벨 업으로 돌아가기'),'btn small soft')+'</div>'+
+  txt('레벨마다 한 장당 4코인을 더 받고 당첨금 보너스가 2%씩 올라요. 보석은 매번 10개, 황금 생선은 5레벨마다 5개를 받아요.')+
+  filters+list.map(unlockRow).join('')+
+  go('skills',icon('scraper')+'긁기 기술 강화','btn soft')+go('growth','레벨 업 화면으로 돌아가기','plainClose');
 }
 let amount=3,kindPage=0,lastPaidAt=-1000;
 function bulkPanel(){
  const max=batchLimit(G.level);
- if(max<2)return '<div class="intro"><h3>Lv. 4에서 묶음 긁기 해금</h3>처음에는 3장, 성장하면 최대 100장까지 살 수 있어요.</div>'+go('growth','레벨 업 보기','btn wide');
+ if(max<2)return '<div class="intro"><h3>Lv. 4부터 묶음 긁기 가능</h3>처음에는 3장, 성장하면 최대 100장까지 살 수 있어요.</div>'+go('growth','레벨 업 보기','btn wide');
  const {current,free,cost,unit,ok}=quote(amount),t=types[G.kind];
  const presets=[...new Set([2,...batchSteps.filter(([l])=>l<=G.level).map(x=>x[1])])];
  return wallet()+'<div class="bundleCard">'+icon('stack')+'<div><small>한 번에 최대 '+max+'장</small><h3>'+t.name+' 복권 · '+formats[G.size].count+'칸</h3><b>묶음 한 장 '+unit+'코인</b></div></div>'+
@@ -1886,12 +1945,18 @@ function bulkResult(){
  '<div class="dual">'+go('batch','수량 변경')+go('growth',maxLevel()?'성장 기록':'레벨 업',!maxLevel()&&G.res.coin>=levelCost(G.level)?'btn violet':'btn soft')+'</div>'+
  button('복권으로 돌아가기','close','','plainClose');
 }
-function changeLevel(){
- if(performance.now()-lastPaidAt<400||!levelUp())return;
- lastPaidAt=performance.now();save();buildBoard();show('growth');
- sound('up');
- const gifts=unlocks.filter(q=>q.lv===G.level).map(q=>q.name);
- toast('Lv. '+G.level+' 달성! '+(gifts.length?'<br>'+gifts.join(' · ')+' 해금':'')+'<br>'+loot(levelReward(G.level)),2500);
+function changeLevel(from){
+ if(scene!=='growth'||G.level!==from||performance.now()-lastPaidAt<400||!levelUp())return;
+ lastPaidAt=performance.now();save();
+ if(G.card.started||G.card.open)refresh();else buildBoard();
+ show('growth');sound('up');
+ const unlockedNow=levelFeatures(G.level);
+ const gifts=unlockedNow.map(q=>q.name);
+ const notice=document.createElement('div');
+ notice.className='levelSuccess';
+ notice.setAttribute('role','status');
+ notice.textContent='Lv. '+G.level+' 달성! '+(gifts.length?gifts.join(' · ')+(gifts.length===1&&unlockedNow[0].item?' 획득':' 열림'):'보석 '+levelReward(G.level).gem+'개 획득');
+ $('body').prepend(notice);
 }
 function buyBatch(n){
  if(!['batch','batchResult'].includes(scene)||performance.now()-lastPaidAt<420)return;
@@ -1926,14 +1991,14 @@ function typeMenu(){
   if(Math.floor(i/4)!==kindPage)return '';
   const locked=t.lv>G.level;
   return `<button class="kind kind${i} ${draftKind===i?'chosen':''}" style="${t.hue!=null?'--edge:hsl('+t.hue+' 70% 80%);--tint:hsl('+t.hue+' 90% 92%)':''}" data-action="kind" data-arg="${i}" aria-pressed="${draftKind===i}" ${locked?'disabled':''}>
-  ${icon(t.symbol)}<span><strong>${t.name} 복권</strong><small>${locked?'Lv. '+t.lv+' 해금':'당첨 확률 '+winRate(i)/10+'%'}</small></span>
-  <span class="cap">${locked?'해금 시':'기본 최대'}<b>${quantity('coin',maxPrize(i,Math.max(t.lv,G.level),draftSize))}</b></span>${locked?icon('lock'):'<i></i>'}
+  ${icon(t.symbol)}<span><strong>${t.name} 복권</strong><small>${locked?'Lv. '+t.lv+'부터':'당첨 확률 '+winRate(i)/10+'%'}</small></span>
+  <span class="cap">${locked?'열리면 최대':'기본 최대'}<b>${quantity('coin',maxPrize(i,Math.max(t.lv,G.level),draftSize))}</b></span>${locked?icon('lock'):'<i></i>'}
  </button>`;
  }).join('');
  const sizes=formats.map((f,i)=>{
   const locked=G.level<f.lv;
   return `<button data-action="size" data-arg="${i}" aria-pressed="${draftSize===i}" ${locked?'disabled':''} class="format ${draftSize===i?'chosen':''}">
-  <span class="tinygrid" style="--cols:${f.cols}">${'<i></i>'.repeat(f.count)}</span><b>${f.count}칸</b><small>${locked?'Lv. '+f.lv+' 해금':f.bonus?'당첨금 +'+f.bonus+'%':'기본 크기'}</small>
+  <span class="tinygrid" style="--cols:${f.cols}">${'<i></i>'.repeat(f.count)}</span><b>${f.count}칸</b><small>${locked?'Lv. '+f.lv+'부터':f.bonus?'당첨금 +'+f.bonus+'%':'기본 크기'}</small>
   </button>`;
  }).join('');
  return pageBar+'<div class="kindList">'+list+'</div>'+
@@ -1941,7 +2006,7 @@ function typeMenu(){
  '<div class="between"><strong>긁을 칸 수</strong>'+tag('한 장 100코인 · 당첨금 +'+prizeRate(G.level,draftSize)+'%')+'</div>'+
  '<div class="formats">'+sizes+'</div>'+
  button(icon(types[draftKind].symbol)+types[draftKind].name+' '+formats[draftSize].count+'칸'+(queued?' · 다음 장부터':' 선택'),'applyType','','btn wide')+
- go('growth','레벨별 해금 목록 보기','plainClose');
+ go('rewards','레벨별 보상 보기','plainClose');
 }
 function oddsTable(){
  const c=G.card,t=types[c.kind];
@@ -1967,6 +2032,7 @@ function content(which){
  switch(which){
  case 'skills':return techniqueView();
  case 'growth':return growthView();
+ case 'rewards':case 'received':return rewardsView(which);
  case 'batch':return bulkPanel();
  case 'batchResult':return bulkResult();
  case 'day':{
@@ -1988,7 +2054,7 @@ function content(which){
  }
  case 'shop':case 'exchange':{
   return wallet()+(which==='shop'?shop:exchange).map(([k,q,c,n],i)=>G.level<lockLevel(k)?'':row(icon(k),things[k][0]+' × '+money(q),which==='shop'?things[k][1]:'보유 '+money(G.res[k]),button(quantity(c,n),'buy',i,'btn price',!enough(c,n)))).join('')+
-  (which==='shop'?go('growth','새 아이템 해금 레벨 보기','btn soft'):'')+txt('가격 버튼을 누르면 바로 구매해요. 모든 재화는 게임 안에서만 사용해요.');
+  (which==='shop'?go('rewards','새 아이템 받는 레벨 보기','btn soft'):'')+txt('가격 버튼을 누르면 바로 구매해요. 모든 재화는 게임 안에서만 사용해요.');
  }
  case 'bag':return itemList();
  case 'types':return typeMenu();
@@ -2055,7 +2121,7 @@ function content(which){
   ['coin','복권 한 장은 100코인','첫 장은 무료예요. 다음 복권은 무료 복권부터 사용해요. 코인이 모자라고 무료 복권이 없으면 한 장을 무료로 지원해요.'],
   ['up','코인으로 레벨 업','복권을 완성할 때마다 기본 수입을 받고 당첨금은 따로 더해져요. 화면 위 레벨 업에서 모은 코인을 써서 성장하세요. 긁기 시작한 복권은 해당 장의 레벨을 유지해요.'],
   ['stack','더 빠르게 긁기','2레벨에 한 번에 긁기, 4레벨에 묶음 긁기가 열려요. 묶음은 진행 중인 한 장을 포함해 미리 계산해요. 묶음 긁기 기술을 강화하면 묶음으로 사는 복권만 할인돼요.'],
-  ['star','99레벨까지 성장','6레벨부터 특별한 효과를 가진 복권과 아이템이 번갈아 열려요. 레벨 업 화면에 전체 일정이 있어요.'],
+  ['star','99레벨까지 성장','6레벨부터 특별한 효과를 가진 복권과 아이템이 번갈아 열려요. 레벨 업 화면에서 ‘레벨별 보상 보기’를 누르면 언제 열리는지 알 수 있어요.'],
   ['gacha','나만의 냥이','보석으로 고양이를 뽑고 도감에서 한 마리와 동행하세요. 중복으로 얻은 황금 생선으로 강화할 수 있어요.'],
   ['cats','탐험 보내기','도감에서 냥이 탐험을 열어 보세요. 탐험을 마친 고양이가 보상을 가져와요.'],
   ['bag','아이템 활용하기','가방에서 아이템을 켜세요. 당첨금 2배와 냥이의 당첨금 보너스는 기본 당첨금에 각각 적용돼요.'],
@@ -2066,7 +2132,7 @@ function content(which){
   row(icon('paw'),'애니메이션',prefersReduce.matches?'기기의 동작 줄이기가 켜져 있어요.':'',button(G.motion?'켜짐':'꺼짐','motion','','btn '+(G.motion?'violet':'soft')))+
   '<div class="saveBox"><h3>저장 데이터</h3>'+txt(available?'이 브라우저에 자동으로 저장해요. 파일을 옮기거나 브라우저를 바꾸기 전에는 백업을 내려받으세요.':'자동 저장이 꺼져 있어요. 게임을 닫기 전에 백업을 내려받으세요.')+
   '<div class="dual">'+button('백업 저장','export','','btn violet')+button('불러오기','import','','btn soft')+'</div><input type="file" id="file" accept="application/json,.json" hidden></div>'+
-  go('reset','게임 초기화','dangerLink')+txt('냥냥복권 4.0 · 오프라인 게임');
+  go('reset','게임 초기화','dangerLink')+txt('냥냥복권 4.1 · 오프라인 게임');
  case 'restore':case 'reset':{
   const importing=which==='restore';
   return '<div class="intro"><h3>'+(importing?'백업으로 교체할까요?':'처음부터 다시 시작할까요?')+'</h3>'+
@@ -2097,8 +2163,9 @@ function show(name,keep=false){
  if(name==='batch'&&!keep)amount=Math.max(2,Math.min(batchLimit(G.level),G.lastBatch?.n??Math.max(2,Math.min(batchLimit(G.level),Math.floor(G.res.coin/skillEffect('bulk'))+G.res.ticket+Number(!completed(G.card))))));
  const old=keep?$('body')?.scrollTop||0:0;
  hideTool();clearNotice();scene=name;drag=null;
- const [art,title]=headings[name];
- const tabs=groups.find(g=>g.includes(name));
+ const [art,title]=name==='growth'?['up',maxLevel()?'성장 기록':'집사 레벨 업']:headings[name];
+ modal.dataset.scene=name;
+ const tabs=name==='growth'?null:groups.find(g=>g.includes(name));
  modal.innerHTML=`<div class="sheet"><div class="sheetHeader"><h2 id="sheetTitle">${icon(art)}${title}</h2><button class="exit" aria-label="닫기" data-action="close" autofocus>${icon('close')}</button></div>${tabs?'<div class="tabs">'+tabs.map(t=>go(t,headings[t][1],t===name?'selected':'')).join('')+'</div>':''}<div id="body" class="body">${content(name)}</div></div>`;
  if(!modal.open)modal.showModal();
  document.body.classList.add('showing');
@@ -2135,7 +2202,7 @@ function run(a,value){
    if(!Object.hasOwn(techniques,value))return;
    selectedSkill=value;sound();show('skills');$('body').scrollTop=0;return;
   case 'train':trainSkill(value);return;
-  case 'levelup':changeLevel();return;
+  case 'levelup':changeLevel(n);return;
   case 'quantity':if(n>=2&&n<=batchLimit(G.level)){amount=n;show('batch',true)}return;
   case 'batchBuy':buyBatch(n);return;
   case 'typePage':kindPage=n;show('types',true);return;
