@@ -359,6 +359,55 @@ button.dangerLink{color:#bc3562;text-decoration:underline;text-underline-offset:
 .drawn .arrive.r3:after,.drawn .arrive.r2:after{content:"✦";color:#fff;position:absolute;right:-.16em;top:-.68em;font-size:1.9em;filter:drop-shadow(0 0 2px #ffb833);animation:twinkle 1.5s ease-in-out infinite}
 .drawn .arrive.r2:after{filter:drop-shadow(0 0 2px #ad64ff)}
 @keyframes hatch{0%{opacity:0;transform:translateY(12px) scale(.65) rotateY(87deg)}65%{transform:translateY(-2px) scale(1.03) rotateY(-8deg)}100%{opacity:1;transform:none}}
+#pickType{height:78%;min-width:27cqw;gap:.32em;border-radius:5cqw;color:#fff;background:#4b245a;border:.31cqw solid #321639;padding:0 1.58cqw 0 1.1cqw;box-shadow:inset 0 .3cqw #ffffff29,0 .28cqw #aa612167;font-size:2.45cqw}
+#pickType .ico{width:1.33em;height:1.33em;filter:drop-shadow(0 .1em .06em #23093299)}
+.chevron{height:.75em;width:.75em;transform:rotate(90deg);margin-left:.15em}
+.stub:has(#buffs:not(:empty)) .serial i,#buffs:empty{display:none}
+#ticket[data-kind="1"] #paper{filter:hue-rotate(285deg) saturate(.93) brightness(1.22)}
+#ticket[data-kind="1"] .panel{background:linear-gradient(150deg,#872759,#561947);box-shadow:inset 0 .44cqw #df89bc,0 .53cqw #ffe3ed,0 -.66cqw #f0688c}
+#ticket[data-kind="1"] .maxprize{box-shadow:0 .44cqw #ff6281}
+#ticket[data-kind="1"] .cell canvas{filter:sepia(.21) hue-rotate(278deg)}
+#ticket[data-kind="1"] .stub{color:#6e1d4d}
+#ticket[data-kind="2"] #paper{filter:hue-rotate(134deg) brightness(1.06)}
+#ticket[data-kind="2"] .panel{background:linear-gradient(155deg,#244abc,#251e65);box-shadow:inset 0 .44cqw #838dff,0 .53cqw #dcfff7,0 -.66cqw #19b1bb}
+#ticket[data-kind="2"] .cell canvas{filter:sepia(.23) hue-rotate(159deg)}
+#ticket[data-kind="2"] .stub{color:#123168}
+#ticket[data-kind="2"] .maxprize{background:#241854;box-shadow:0 .44cqw #259bae}
+#ticket:not([data-count="6"]) .symbol{height:81%;width:81%}
+#ticket:not([data-count="6"]) #board .cell{border-radius:1.55cqw}
+.kindList{display:grid;gap:.58em}
+.kind,.format{--edge:#dbcdea;--tint:#f5f0ff;display:flex;background:linear-gradient(120deg,white,var(--tint));border-radius:17px;border:2px solid var(--edge);padding:.73em .9em;gap:.79em;text-align:left;justify-content:start}
+.kind0{--edge:#efd9a6;--tint:#fff2bc}
+.kind1{--edge:#ffbbd0;--tint:#ffe5f0}
+.kind2{--edge:#a3ddf0;--tint:#d5f4ff}
+.kind strong{display:block;font-size:1.1em}
+.kind small,.format small{font-size:.84em;font-weight:700;color:#725782;display:block;margin-top:.24em}
+.kind>.ico{width:2.65em;height:2.65em}
+.kind .cap{margin-left:auto;display:flex;flex-direction:column;text-align:right;gap:.18em;font-size:.77em;color:#6b4a74}
+.kind .cap .loot{font-size:1.36em;color:var(--ink)}
+.kind i{display:grid;width:1.45em;height:1.45em;background:white;border:2px solid #c0adcf;border-radius:50%;place-items:center}
+.kind.chosen,.format.chosen{border-color:#7233d5;box-shadow:inset 0 0 0 1px #7233d5}
+.kind.chosen i{background:#7233d5;border-color:#7233d5}
+.kind.chosen i:before{content:"";width:.5em;height:.25em;border:solid white;border-width:0 0 .16em .16em;transform:translateY(-.06em) rotate(-45deg)}
+.formats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5em}
+.format{flex-direction:column;text-align:center;gap:.12em;color:#6036b2;padding:.75em .25em}
+.format.chosen{background:#e9ddff}
+.format:disabled{color:#897d9e;opacity:.82;background:#f2eef4;border-color:#e2dae9}
+.tinygrid{display:grid;grid-template-columns:repeat(var(--cols),.7em);gap:.13em;height:2em;align-content:center;margin-bottom:.13em}
+.tinygrid i{height:.5em;border-radius:2px;background:currentColor}
+.rateNote{padding:10px;background:#eee6ff;color:#603995;font-size:.93em;border-radius:10px;text-align:center}
+.rateNote b{color:#7620a1}
+@media(max-width:570px){
+ #pickType{font-size:3.36cqw;height:82%;padding:0 2cqw 0 1.48cqw;border-width:.48cqw}
+ .stub .serial i{display:none}
+ .stub:has(#buffs:not(:empty)) .serial{display:none}
+ #buffs button{font-size:3.95cqw}
+ .kind{gap:.5em;padding:.65em .7em}
+ .kind>.ico{width:2.32em;height:2.32em}
+ .kind strong{font-size:1.05em}
+ .kind .cap .loot{font-size:1.25em}
+ #ticket:not([data-count="6"]) #board .cell{border-radius:2.1cqw}
+}
 </style>
 </head>
 <body>
@@ -385,7 +434,7 @@ button.dangerLink{color:#bc3562;text-decoration:underline;text-underline-offset:
 <div id="paper" aria-hidden="true"></div>
 <div class="hero">
 <div id="art" aria-hidden="true"></div>
-<div class="maxprize"><span data-icon="coin"></span>최대&nbsp;<b>10,000</b>&nbsp;코인!</div>
+<div class="maxprize"><span data-icon="coin"></span>최대&nbsp;<b id="maximum">10,000</b>&nbsp;코인!</div>
 <h1 id="title" aria-label="냥냥복권"></h1>
 <button id="mascot" data-go="cats" aria-label="함께하는 고양이 바꾸기"></button>
 </div>
@@ -394,6 +443,7 @@ button.dangerLink{color:#bc3562;text-decoration:underline;text-underline-offset:
 <div id="board" aria-label="은색 복권 긁기"></div>
 </section>
 <div class="stub">
+<button id="pickType" data-go="types" aria-label="복권 종류와 칸 수 고르기" title="복권 고르기"></button>
 <button class="serial" data-go="history" aria-label="복권 기록"><i></i><span id="serial"></span></button>
 <div id="buffs"></div>
 <button data-go="prizes" class="prizes"><span data-icon="medal"></span>당첨표<span data-icon="right"></span></button>
@@ -619,19 +669,51 @@ function pick(a){return a[randomInt(a.length)]}
 const dateKey=(date=new Date())=>[date.getFullYear(),date.getMonth()+1,date.getDate()].join('-');
 const timeLabel=()=>new Date().toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
 const newDay=()=>({date:dateKey(),checked:false,claims:[],bonus:false,plays:0,wins:0,pulls:0,used:0});
-function makeCard(no,paid){
+const types=[
+ {name:'행운',symbol:'leaf',desc:'당첨 확률과 상금이 균형 잡힌 기본 복권',amounts:prizes.map(p=>p[2]),odds:prizes.map(p=>p[3])},
+ {name:'체리',symbol:'cherry',desc:'소소한 당첨을 자주 만나는 복권',amounts:[2000,600,300,200,150,100],odds:[1,9,40,100,180,320]},
+ {name:'잭팟',symbol:'crown',desc:'당첨은 드물지만 최고 상금이 큰 복권',amounts:[30000,2000,1000,500,300,100],odds:[1,5,15,40,60,79]}
+];
+const formats=[{count:6,cols:3,lv:1,bonus:0},{count:9,cols:3,lv:3,bonus:20},{count:12,cols:4,lv:5,bonus:40}];
+const unlocked=level=>level>=5?2:level>=3?1:0;
+const completed=card=>card.open===(1<<card.cells.length)-1;
+const winRate=kind=>types[kind].odds.reduce((a,b)=>a+b,0);
+const levelRate=level=>2*(level-1);
+const prizeRate=(level,size)=>levelRate(level)+formats[size].bonus;
+const payout=(id,kind,level,size)=>id<0?0:Math.floor(types[kind].amounts[id]*(100+prizeRate(level,size))/100);
+const maxPrize=(kind,level,size)=>payout(0,kind,level,size);
+function makeCard(no,paid,kind=0,size=0,lv=1){
  let roll=randomInt(1000);
- const win=prizes.findIndex(p=>(roll-=p[3])<0);
+ const win=types[kind].odds.findIndex(chance=>(roll-=chance)<0);
  const cells=win===-1?[]:[win,win,win];
- while(cells.length<6){
-  const id=pick(prizes.map((_,i)=>i).filter(k=>cells.filter(n=>n===k).length<2));
-  cells.push(id);
+ const pool=[];
+ for(let k=0;k<prizes.length;k++)if(k!==win)pool.push(k,k);
+ while(cells.length<formats[size].count){
+  cells.push(pool.splice(randomInt(pool.length),1)[0]);
  }
- for(let i=5;i>0;i--){const j=randomInt(i+1);[cells[i],cells[j]]=[cells[j],cells[i]]}
- return {no,cells,paid,open:0,prize:0,refund:0,extra:0,earnedXP:0};
+ for(let i=cells.length-1;i>0;i--){const j=randomInt(i+1);[cells[i],cells[j]]=[cells[j],cells[i]]}
+ return {no,cells,paid,kind,size,lv,started:false,open:0,prize:0,refund:0,extra:0,earnedXP:0};
+}
+function chooseCard(kind,size){
+ if(!Number.isInteger(kind)||!types[kind]||!Number.isInteger(size)||!formats[size]||size>unlocked(G.level))return false;
+ G.kind=kind;G.size=size;
+ const c=G.card;
+ if(!c.started&&!c.open&&(c.kind!==kind||c.size!==size||c.lv!==G.level)){
+  G.card=makeCard(c.no,c.paid,kind,size,G.level);
+ }
+ return true;
+}
+function migrate(s){
+ if(s?.v===1&&Array.isArray(s.card?.cells)&&s.card.cells.length===6&&Array.isArray(s.history)){
+  s.kind=0;s.size=unlocked(s.level);
+  Object.assign(s.card,{lv:completed(s.card)?1:s.level,kind:0,size:0,started:s.card.open!==0});
+  for(const h of s.history)Object.assign(h,{kind:0,size:0,lv:1});
+  s.v=2;
+ }
+ return s;
 }
 function fresh(){
- return {v:1,name:'초보 집사',res:{coin:1500,gem:100,ticket:0,fish:2,double:1,boost:1,shield:1},
+ return {v:2,kind:0,size:0,name:'초보 집사',res:{coin:1500,gem:100,ticket:0,fish:2,double:1,boost:1,shield:1},
  level:1,xp:0,active:0,roster:[1,...Array(11).fill(0)],pity:0,
  stats:{plays:0,wins:0,won:0,best:0,pulls:0,used:0,enhanced:0,days:0},
  sound:true,motion:true,trip:null,day:newDay(),badges:[],buff:{boost:0,double:0,shield:0},
@@ -701,11 +783,12 @@ const levelCoin=()=>Math.min(20,G.level-1);
 function winningId(cells){return cells.find(i=>cells.filter(x=>x===i).length===3)??-1}
 function reveal(index){
  const c=G.card, bit=1<<index;
- if(index<0||index>5||!Number.isInteger(index)||c.open&bit)return;
+ if(index<0||index>=c.cells.length||!Number.isInteger(index)||c.open&bit)return;
  dayCheck();
+ c.started=true;
  c.open|=bit;
- if(c.open!==63)return;
- const w=winningId(c.cells),base=w<0?0:prizes[w][2],a=G.buff;
+ if(!completed(c))return;
+ const w=winningId(c.cells),base=payout(w,c.kind,c.lv,c.size),a=G.buff;
  const [t,v]=skill(G.active);
  c.prize=base*(a.double?2:1)+Math.floor(base*(t===2?v:0)/100);
  c.extra=levelCoin()+(t===0?v:0);
@@ -719,22 +802,24 @@ function reveal(index){
  G.stats.won+=c.prize;
  G.stats.best=Math.max(c.prize,G.stats.best);
  G.res.coin+=c.prize+c.extra+c.refund;
- const levelup=addXP(c.earnedXP);
- G.history.unshift({no:c.no,at:timeLabel(),prize:c.prize,extra:c.extra,refund:c.refund,xp:c.earnedXP,paid:c.paid,w});
+ const previous=G.level,levelup=addXP(c.earnedXP);
+ const unlock=unlocked(previous)<unlocked(G.level);
+ if(unlock)G.size=unlocked(G.level);
+ G.history.unshift({no:c.no,kind:c.kind,size:c.size,lv:c.lv,at:timeLabel(),prize:c.prize,extra:c.extra,refund:c.refund,xp:c.earnedXP,paid:c.paid,w});
  G.history.length=Math.min(30,G.history.length);
- return {levelup,w};
+ return {levelup,w,unlock};
 }
 function nextCard(){
- if(G.card.open!==63)return false;
+ if(!completed(G.card))return false;
  const paid=G.res.ticket===0;
  if(paid&&G.res.coin<100)return false;
  if(paid)G.res.coin-=100;
  else G.res.ticket--;
- G.card=makeCard(G.card.no+1,paid);
+ G.card=makeCard(G.card.no+1,paid,G.kind,G.size,G.level);
  return true;
 }
 function rescue(){
- if(G.res.coin>=100||G.res.ticket||G.card.open!==63)return false;
+ if(G.res.coin>=100||G.res.ticket||!completed(G.card))return false;
  G.res.coin+=1000;
  return true;
 }
@@ -814,27 +899,28 @@ function valid(s){
  const shape=(o,keys)=>o&&Object.keys(o).length===keys.length&&keys.every(k=>num(o[k]));
  const indexes=(a,n)=>arr(a,n)&&new Set(a).size===a.length&&a.every(i=>num(i,n-1));
  const flag=x=>typeof x==='boolean';
- if(!s||s.v!==1||!str(s.name,10)||!s.name.trim()||!shape(s.res,Object.keys(things))||!shape(s.stats,['plays','wins','won','best','pulls','used','enhanced','days'])||
+ if(!s||s.v!==2||!num(s.kind,2)||!num(s.size,unlocked(s.level))||!str(s.name,10)||!s.name.trim()||!shape(s.res,Object.keys(things))||!shape(s.stats,['plays','wins','won','best','pulls','used','enhanced','days'])||
  !num(s.level,99)||!s.level||!num(s.xp,nextXP(s.level)-1)||!num(s.active,11)||!arr(s.roster,12)||s.roster.length!==12||!s.roster.every(x=>num(x,5))||!s.roster[s.active]||!num(s.pity,9)||!flag(s.sound)||!flag(s.motion))return false;
  if(!indexes(s.badges,badges.length)||!indexes(s.day.claims,missions.length)||!str(s.day.date)||!flag(s.day.bonus)||!flag(s.day.checked)||!missions.every(([k])=>num(s.day[k]))||!shape(s.buff,['double','boost','shield'])||s.buff.double>1||s.buff.shield>1||s.buff.boost>5)return false;
  if(s.trip!=null&&(!num(s.trip.id,2)||!num(s.trip.end,10000000000000)))return false;
  const c=s.card;
- if(!arr(c.cells,6)||c.cells.length!==6||!c.cells.every(n=>num(n,5))||!num(c.open,63)||!flag(c.paid)||![c.no,c.prize,c.refund,c.extra,c.earnedXP].every(x=>num(x))||s.stats.plays!==c.no-(c.open===63?0:1))return false;
+ const ticketFields=h=>num(h.kind,2)&&num(h.lv,s.level)&&h.lv>=1&&num(h.size,unlocked(h.lv));
+ if(!ticketFields(c)||!flag(c.started)||(!c.started&&c.open!==0)||!arr(c.cells,12)||c.cells.length!==formats[c.size].count||!c.cells.every(n=>num(n,5))||!num(c.open,(1<<c.cells.length)-1)||!flag(c.paid)||![c.no,c.prize,c.refund,c.extra,c.earnedXP].every(x=>num(x))||s.stats.plays!==c.no-(completed(c)?0:1))return false;
  const counts=prizes.map((_,i)=>c.cells.filter(x=>x===i).length);
  if(counts.some(n=>n>3)||counts.filter(n=>n===3).length>1)return false;
- return arr(s.history,30)&&s.history.every(h=>[h.no,h.prize,h.extra,h.refund,h.xp].every(x=>num(x))&&str(h.at)&&flag(h.paid)&&Number.isInteger(h.w)&&h.w>=-1&&h.w<=5)&&
+ return arr(s.history,30)&&s.history.every(h=>ticketFields(h)&&[h.no,h.prize,h.extra,h.refund,h.xp].every(x=>num(x))&&str(h.at)&&flag(h.paid)&&Number.isInteger(h.w)&&h.w>=-1&&h.w<=5)&&
  arr(s.draws,30)&&s.draws.every(d=>num(d.id,11)&&num(d.fish,4)&&flag(d.forced));
  }catch{return false}
 }
 
-const STORAGE='nyang-lucky-card-v1';
+const STORAGE='nyang-lucky-card-v2';
 let stored='',available=true;
-function readStore(){
- try{return localStorage.getItem(STORAGE)||''}catch{available=false;return ''}
+function readStore(key=STORAGE){
+ try{return localStorage.getItem(key)||''}catch{available=false;return ''}
 }
-function decode(raw){try{const obj=JSON.parse(raw);return valid(obj)?obj:null}catch{return null}}
+function decode(raw){try{const obj=migrate(JSON.parse(raw));return valid(obj)?obj:null}catch{return null}}
 stored=readStore();
-let G=decode(stored)||fresh();
+let G=decode(stored)||decode(readStore('nyang-lucky-card-v1'))||fresh();
 const board=$('board'),modal=$('modal'),money=n=>n.toLocaleString('ko-KR');
 const loot=o=>Object.entries(o).map(([k,n])=>`<span class="loot">${icon(k)}${money(n)}</span>`).join('');
 const quantity=(k,n)=>loot({[k]:n});
@@ -941,7 +1027,7 @@ function chromeUI(){
  $('left').children[2].classList.toggle('dot',badges.some((_,i)=>canClaim(i,false)));
 }
 function updateResult(){
- const c=G.card,done=c.open===63;
+ const c=G.card,done=completed(c);
  const pawprint=svg(paw('#bc85ed','none'));
  $('serial').textContent='NO. '+String(c.no).padStart(6,'0');
  let text='<b>같은 그림 3개</b>가 나오면 당첨!',hint=icon('hand')+'은색 칸을 문질러 복권을 긁어보세요!';
@@ -951,7 +1037,8 @@ function updateResult(){
   [...board.children].forEach((el,i)=>{el.classList.toggle('match',c.cells[i]===w);el.classList.toggle('dim',w>=0&&c.cells[i]!==w)});
   text=c.prize?'<b>'+money(c.prize)+' 코인 당첨!</b> 축하해요!':c.refund?'<b>안심 방패 발동!</b> 100 코인 환급':'아쉽지만 이번엔 꽝이에요!';
   hint=[c.earnedXP?'경험치 +'+c.earnedXP:'최고 레벨',c.extra?'보너스 +'+c.extra+' 코인':'',G.res.ticket?'무료 복권 '+G.res.ticket+'장 남음':''].filter(Boolean).join('　·　');
-  button=G.res.ticket?'다음 복권 <span class="cost">'+icon('ticket')+'무료</span>':G.res.coin>=100?'다음 복권 <span class="cost">'+icon('coin')+'100</span>':'무료 충전 <span class="cost">'+icon('coin')+'+1,000</span>';
+  const nextLabel=types[G.kind].name+' '+formats[G.size].count+'칸 받기 ';
+  button=G.res.ticket?nextLabel+'<span class="cost">'+icon('ticket')+'무료</span>':G.res.coin>=100?nextLabel+'<span class="cost">'+icon('coin')+'100</span>':'무료 충전 <span class="cost">'+icon('coin')+'+1,000</span>';
  }
  $('play').innerHTML=button;
  $('play').disabled=!!auto;
@@ -962,7 +1049,7 @@ function refresh(){chromeUI();updateResult()}
 let foilMaster=new Map();
 function coat(canvas,idx){
  const rect=canvas.parentNode.getBoundingClientRect();
- const w=canvas.width=480,h=canvas.height=Math.max(210,Math.round(480*rect.height/rect.width));
+ const w=canvas.width=480,h=canvas.height=Math.max(120,Math.round(480*rect.height/rect.width));
  const key=''+h;
  let src=foilMaster.get(key);
  if(!src){
@@ -1004,6 +1091,14 @@ let epoch=0,drag=null,auto=false,blocks=[],timers=[],cooldown=0;
 function later(fn,ms){const id=setTimeout(()=>{timers=timers.filter(a=>a!==id);fn()},ms);timers.push(id)}
 function buildBoard(){
  timers.forEach(clearTimeout);timers=[];epoch++;drag=null;auto=false;
+ const card=G.card,layout=formats[card.size];
+ $('ticket').dataset.kind=card.kind;
+ $('ticket').dataset.count=layout.count;
+ board.style.gridTemplateColumns='repeat('+layout.cols+',minmax(0,1fr))';
+ board.style.gridTemplateRows='repeat('+layout.count/layout.cols+',minmax(0,1fr))';
+ board.setAttribute('aria-label',types[card.kind].name+' 복권 '+layout.count+'칸 긁기');
+ $('maximum').textContent=money(maxPrize(card.kind,card.lv,card.size));
+ $('pickType').innerHTML=icon(types[card.kind].symbol)+types[card.kind].name+' 복권 · '+layout.count+'칸 '+icon('right','chevron');
  board.innerHTML=G.card.cells.map((id,i)=>`<button class="cell" data-cell="${i}" aria-label="${i+1}번째 칸 긁기">${icon(prizes[id][0],'symbol')}<canvas></canvas></button>`).join('');
  blocks=[...board.children].map((el,i)=>{
   const cv=el.querySelector('canvas');
@@ -1029,7 +1124,10 @@ function openOne(i){
  const r=board.getBoundingClientRect();
  if(result.w>=0||result.levelup)burst(r.left+r.width/2,r.top+r.height*.54,true);
  sound(result.levelup?'up':result.w>=0?'win':'miss');
- if(result.levelup)toast('레벨 업! Lv. '+G.level+'　'+loot({coin:300,gem:10,...(G.level%5?{}:{fish:5})}),3000);
+ if(result.levelup){
+  const bonus=(result.unlock?formats[G.size].count+'칸 복권 해금!':'기본 당첨금 +'+levelRate(G.level)+'%');
+  toast('레벨 업! Lv. '+G.level+' · '+bonus+'<br>'+loot({coin:300,gem:10,...(G.level%5?{}:{fish:5})}),3200);
+ }
 }
 function erase(b,x,y,u,v,r){
  const ctx=b.ctx,w=b.cv.width,h=b.cv.height;
@@ -1059,11 +1157,12 @@ function rub(from,to){
   }
   if(b.count>=b.points.length*.405)openOne(i);
  }
- if(touched){burst(to.x,to.y);scratchSound()}
+ if(touched){if(!G.card.started){G.card.started=true;save()}burst(to.x,to.y);scratchSound()}
 }
 function wipe(i,quick=false){
  if(G.card.open&(1<<i)||blocks[i].busy)return;
  const b=blocks[i];b.busy=true;
+ if(!G.card.started){G.card.started=true;save()}
  if(!motion()){openOne(i);return}
  const start=performance.now(),token=epoch;
  let last=0;const {width:w,height:h}=b.cv;
@@ -1082,7 +1181,7 @@ function wipe(i,quick=false){
 function play(){
  if(auto||performance.now()<cooldown)return;
  drag=null;
- if(G.card.open===63){
+ if(completed(G.card)){
   if(rescue()){save();refresh();sound('coin');toast('응원 보너스! '+quantity('coin',1000));return}
   if(!nextCard())return;
   save();buildBoard();sound('card');
@@ -1094,7 +1193,7 @@ function play(){
 }
 function point(e){return {x:e.clientX,y:e.clientY}}
 board.addEventListener('pointerdown',e=>{
- if(auto||drag||e.button!==0||G.card.open===63)return;
+ if(auto||drag||e.button!==0||completed(G.card))return;
  initAudio();e.preventDefault();
  const i=e.target.closest('.cell')?.dataset.cell;
  drag={id:e.pointerId,i:i===undefined?-1:+i,prev:point(e),origin:point(e),moved:false};
@@ -1127,6 +1226,7 @@ function init(){
 }
 init();
 const headings={
+ types:['ticket','복권 고르기'],
  day:['day','출석부'],quest:['quest','오늘의 미션'],awards:['awards','업적'],gacha:['gacha','냥이 뽑기'],
  odds:['gacha','뽑기 확률'],draws:['gacha','최근 뽑기'],draw:['gacha','뽑기 결과'],cats:['cats','냥이 도감'],detail:['cats','고양이 정보'],
  travel:['paw','냥이 탐험'],cancelTrip:['paw','탐험 취소'],shop:['shop','상점'],exchange:['shop','교환소'],bag:['bag','내 가방'],prizes:['medal','복권 당첨표'],
@@ -1145,6 +1245,45 @@ function catBox(id,owned,subtitle='',cls='',action='detail',i=0){
  return `<button data-action="${action}" data-arg="${id}" class="catItem r${cats[id][1]} ${cls} ${owned?'':'locked'}" style="--i:${i}">${rankTag(id)}<div class="catImg">${cat(id,true)}</div><b>${cats[id][0]}</b><small>${subtitle}</small></button>`;
 }
 let scene='',focusId=0,pulled=[],candidate=null;
+let draftKind=0,draftSize=0;
+function typeMenu(){
+ const c=G.card,queued=c.started||c.open>0;
+ const list=types.map((t,i)=>`<button class="kind kind${i} ${draftKind===i?'chosen':''}" data-action="kind" data-arg="${i}" aria-pressed="${draftKind===i}">
+  ${icon(t.symbol)}<span><strong>${t.name} 복권</strong><small>당첨 확률 ${winRate(i)/10}%</small></span>
+  <span class="cap">기본 최대<b>${quantity('coin',maxPrize(i,G.level,draftSize))}</b></span><i></i>
+ </button>`).join('');
+ const sizes=formats.map((f,i)=>{
+  const locked=G.level<f.lv;
+  return `<button data-action="size" data-arg="${i}" aria-pressed="${draftSize===i}" ${locked?'disabled':''} class="format ${draftSize===i?'chosen':''}">
+  <span class="tinygrid" style="--cols:${f.cols}">${'<i></i>'.repeat(f.count)}</span><b>${f.count}칸</b><small>${locked?'Lv. '+f.lv+' 해금':f.bonus?'당첨금 +'+f.bonus+'%':'기본 크기'}</small>
+  </button>`;
+ }).join('');
+ return '<div class="between"><strong>복권 종류</strong>'+tag('한 장 100코인')+'</div><div class="kindList">'+list+'</div>'+
+ '<div class="between"><strong>긁을 칸 수</strong>'+tag('Lv. '+G.level+' · 당첨금 +'+levelRate(G.level)+'%')+'</div>'+
+ '<div class="formats">'+sizes+'</div>'+
+ '<p class="rateNote">레벨과 칸 수를 합쳐 <b>기본 당첨금 +'+prizeRate(G.level,draftSize)+'%</b></p>'+
+ button(icon(types[draftKind].symbol)+(queued?'다음 장에 적용':'이 복권으로 변경'),'applyType','','btn wide')+
+ txt(queued?'이미 긁은 복권은 그대로 두고 다음 장부터 적용해요.':'긁기 전에는 비용 없이 바꿀 수 있어요.');
+}
+function oddsTable(){
+ const c=G.card,t=types[c.kind];
+ const summary=icon(t.symbol)+' '+t.name+' 복권 · '+formats[c.size].count+'칸';
+ return '<div class="between"><strong>'+summary+'</strong>'+tag('당첨 확률 '+winRate(c.kind)/10+'%')+'</div>'+
+ '<div class="rateNote">Lv. '+c.lv+' 보너스 +'+levelRate(c.lv)+'%　·　칸 보너스 +'+formats[c.size].bonus+'%</div>'+
+ '<div class="rows">'+prizes.map(([key,name],i)=>row(icon(key),name,quantity('coin',payout(i,c.kind,c.lv,c.size)),tag(t.odds[i]/10+'%'))).join('')+
+ row('','꽝','같은 그림이 2개 이하',tag((1000-winRate(c.kind))/10+'%'))+'</div>'+
+ txt('현재 복권에 적용되는 금액이에요. 고양이와 아이템의 보너스는 당첨 시 별도로 더해져요.')+go('types','복권 고르기','btn wide violet');
+}
+function confirmType(){
+ const before=G.card,queued=before.started||before.open>0;
+ if(!chooseCard(draftKind,draftSize))return;
+ save();closeModal();
+ if(before!==G.card){
+  buildBoard();$('ticket').classList.remove('deal');void $('ticket').offsetWidth;$('ticket').classList.add('deal');
+ }else refresh();
+ sound('card');
+ toast((queued?'다음 장부터 ':'')+types[G.kind].name+' 복권 · '+formats[G.size].count+'칸',1600);
+}
 function content(which){
  const d=G.day,s=G.stats;
  switch(which){
@@ -1176,21 +1315,19 @@ function content(which){
     k==='ticket'?tag('자동 사용'):k==='fish'?go('cats','강화하기','btn soft'):
     button(active?(k==='boost'?active+'장 남음':'사용 중'):'사용','use',k,'btn',!!active||!G.res[k]),active?'goldRow':'');
   }).join('')+txt('아이템 효과는 복권 결과가 나올 때 적용돼요. 서로 다른 아이템은 함께 쓸 수 있어요.')+go('shop','상점에서 더 보기','btn wide soft');
- case 'prizes':
-  return txt('위치와 상관없이 그림 3개가 같으면 당첨!')+
-  '<div class="rows">'+prizes.map(([key,n,amount,prob])=>row(icon(key),n,quantity('coin',amount),tag(prob/10+'%'))).join('')+
-  row('','꽝','같은 그림이 2개 이하',tag('55.9%'))+'</div>'+
-  txt('기본 당첨 확률은 44.1%예요. 고양이와 아이템은 당첨 확률에 영향을 주지 않아요.');
+ case 'types':return typeMenu();
+ case 'prizes':return oddsTable();
  case 'profile':
   return `<div class="profileCard"><div>${cat(G.active,true)}</div><div class="grow"><div class="nameEdit"><input id="playerName" aria-label="집사 이름" maxlength="10" placeholder="집사 이름">${button('변경','name','','btn small soft')}</div><div class="between"><b>Lv. ${G.level}</b><small>${G.level===99?'최고 레벨':G.xp+' / '+nextXP(G.level)+' XP'}</small></div>${bar(G.level===99?1:G.xp,G.level===99?1:nextXP(G.level))}</div></div>`+
   `<div class="stats">${[['완성한 복권',money(s.plays)+'장'],['당첨 횟수',money(s.wins)+'회'],['누적 당첨금',quantity('coin',s.won)],['최고 당첨금',quantity('coin',s.best)],['수집한 고양이',stat('collection')+' / 12'],['냥이 뽑기',money(s.pulls)+'회']].map(([a,b])=>'<div>'+a+'<b>'+b+'</b></div>').join('')}</div>`+
   row(icon('cats'),cats[G.active][0]+' Lv. '+G.roster[G.active],skill(G.active)[2],go('cats','바꾸기'))+
+  row(icon('ticket'),'레벨 당첨금 +'+levelRate(G.level)+'%','레벨마다 기본 당첨금이 2%씩 올라요. 3레벨에 9칸, 5레벨에 12칸 복권이 열려요.',go('types','복권 선택'))+
   row(icon('medal'),'집사 보너스 · 복권마다 +'+levelCoin()+' 코인','레벨마다 1코인씩 늘어나요. 최대 20코인까지 받아요.')+
   txt('레벨 업 보상은 300코인과 보석 10개예요. 5레벨마다 황금 생선 5개도 받아요.');
  case 'history':
   return txt('최근 30장의 결과를 보관해요. 레벨 업 보상은 별도예요.')+
   (G.history.length?G.history.map(h=>row(icon(h.w<0?'ticket':prizes[h.w][0]),'No. '+h.no+' '+tag(h.paid?'100 코인':'무료'),
-   h.at+'<br>'+[h.extra?'보너스 +'+h.extra:'',h.refund?'환급 +100':'',h.xp?'+'+h.xp+' XP':''].filter(Boolean).join(' · '),
+   types[h.kind].name+' · '+formats[h.size].count+'칸 · '+h.at+'<br>'+[h.extra?'보너스 +'+h.extra:'',h.refund?'환급 +100':'',h.xp?'+'+h.xp+' XP':''].filter(Boolean).join(' · '),
    h.prize?quantity('coin',h.prize):tag('꽝'))).join(''):'<div class="empty">아직 완성한 복권이 없어요.</div>');
  case 'gacha':
   return wallet()+`<div class="machine"><span class="bubble">영웅 이상 확정까지 <b>${10-G.pity}회</b></span><div class="machineImg">${icon('gacha')}</div><div class="tinyCats">${[8,9,6].map(i=>cat(i,true)).join('')}</div></div>`+
@@ -1234,7 +1371,9 @@ function content(which){
  }
  case 'guide':
   return [
-  ['ticket','복권 긁기','은색 칸을 문지르거나 눌러서 열어요. 키보드는 Tab으로 이동한 뒤 Enter를 눌러요. 여섯 칸 어디서든 같은 그림 3개가 나오면 당첨이에요.'],
+  ['ticket','복권 긁기','은색 칸을 문지르거나 눌러서 열어요. 키보드는 Tab으로 이동한 뒤 Enter를 눌러요. 어느 위치든 같은 그림 3개가 나오면 당첨이에요.'],
+  ['leaf','복권 고르기','복권 아래 왼쪽의 종류 버튼을 누르세요. 행운은 균형형, 체리는 높은 당첨 확률, 잭팟은 큰 상금이 특징이에요. 긁기 전에는 바로 바꾸고, 긁기 시작하면 다음 장부터 바뀌어요.'],
+  ['crown','더 많은 칸과 더 큰 상금','집사 레벨이 오를 때마다 당첨금이 2%씩 올라요. 3레벨에는 9칸(+20%), 5레벨에는 12칸(+40%)이 열려요. 새 크기는 다음 장부터 적용되며 작은 크기도 다시 고를 수 있어요.'],
   ['coin','복권 한 장은 100코인','첫 장은 무료예요. 다음 복권은 무료 복권부터 사용해요. 코인이 모자라고 무료 복권이 없으면 무료 충전으로 1,000코인을 받아요.'],
   ['medal','집사 레벨 올리기','꽝은 20 XP, 당첨은 30 XP를 받아요. 프로필에서 경험치와 최근 기록을 확인하세요.'],
   ['gacha','나만의 냥이','보석으로 고양이를 뽑고 도감에서 한 마리와 동행하세요. 중복으로 얻은 황금 생선으로 강화할 수 있어요.'],
@@ -1247,7 +1386,7 @@ function content(which){
   row(icon('paw'),'애니메이션',prefersReduce.matches?'기기의 동작 줄이기가 켜져 있어요.':'',button(G.motion?'켜짐':'꺼짐','motion','','btn '+(G.motion?'violet':'soft')))+
   '<div class="saveBox"><h3>저장 데이터</h3>'+txt(available?'이 브라우저에 자동으로 저장해요. 파일을 옮기거나 브라우저를 바꾸기 전에는 백업을 내려받으세요.':'자동 저장이 꺼져 있어요. 게임을 닫기 전에 백업을 내려받으세요.')+
   '<div class="dual">'+button('백업 저장','export','','btn violet')+button('불러오기','import','','btn soft')+'</div><input type="file" id="file" accept="application/json,.json" hidden></div>'+
-  go('reset','게임 초기화','dangerLink')+txt('냥냥복권 1.0 · 오프라인 게임');
+  go('reset','게임 초기화','dangerLink')+txt('냥냥복권 2.0 · 오프라인 게임');
  case 'restore':case 'reset':{
   const importing=which==='restore';
   return '<div class="intro"><h3>'+(importing?'백업으로 교체할까요?':'처음부터 다시 시작할까요?')+'</h3>'+
@@ -1274,6 +1413,7 @@ function clearNotice(){
 function show(name,keep=false){
  if(auto||blocks.some((b,i)=>b.busy&&!(G.card.open&(1<<i))))return;
  if(dayCheck()){save();chromeUI()}
+ if(name==='types'&&!keep){draftKind=G.kind;draftSize=G.size}
  const old=keep?$('body')?.scrollTop||0:0;
  clearNotice();scene=name;drag=null;
  const [art,title]=headings[name];
@@ -1309,6 +1449,9 @@ function run(a,value){
  const n=Number(value);
  let msg='',reward=null,tone='click',next=scene,keep=true;
  switch(a){
+  case 'kind':draftKind=n;sound();show('types',true);return;
+  case 'size':if(n<=unlocked(G.level)){draftSize=n;sound();show('types',true)}return;
+  case 'applyType':confirmType();return;
   case 'close':sound();closeModal();return;
   case 'sound':G.sound=!G.sound;initAudio();break;
   case 'motion':G.motion=!G.motion;break;
