@@ -536,6 +536,82 @@ button.dangerLink{color:#bc3562;text-decoration:underline;text-underline-offset:
  .currency .plus{display:none}
  main{--w:max(280px,calc(100svh - 99px))}
 }
+/* Scratcher and upgrade controls */
+.actions{gap:1.52cqw}
+.actions .bag{width:12.4%;flex:none}
+.actions .bag [data-icon]{width:1.98em;height:1.98em}
+.actions .learn{background:linear-gradient(#fff388,#ffcb48);--lip:#db8520;width:23.8%;font-size:2.82cqw;color:#53273d;gap:.2em}
+.learn [data-icon]{width:1.66em;height:1.66em}
+.actions .bulk{width:23.7%;gap:.24em;font-size:2.76cqw}
+.actions .bulk .ico{width:1.36em;height:1.36em}
+.actions .play{min-width:0;font-size:3.05cqw}
+.actions .play .cost{padding:.18em .43em}
+.actions .play .ico{flex:none}
+#board:not(.finished),#board:not(.finished) .cell{cursor:none}
+#board.finished,#board.finished .cell{cursor:default}
+#marker{position:fixed;pointer-events:none;z-index:12;transform:translate(-50%,-50%);border-radius:50%;background:#ffe9652e;box-shadow:inset 0 0 0 2px #fffde0,0 0 0 1.2px #44244dba,0 3px 8px #22033750;--angle:0rad}
+#marker>span{width:88%;height:88%;margin:6%;transform:rotate(-26deg);opacity:.84;filter:drop-shadow(1px 2px 0 #8d42207a)}
+#marker .outline{position:absolute;inset:0;transform:rotate(var(--angle));display:none}
+#marker.withClaws .outline{display:block}
+#marker .outline i{position:absolute;left:50%;top:-26.5%;height:var(--flank);aspect-ratio:1;transform:translate(-50%,-50%);background:#66eff693;border-radius:50%;box-shadow:0 0 0 1px #4f31597a,inset 0 0 0 1.5px white}
+#marker .outline i+i{top:126.5%}
+.trace{z-index:7;position:absolute;transform-origin:left center;height:5cqw;margin-top:-2.5cqw;pointer-events:none;animation:zap .42s ease-out both;filter:drop-shadow(0 0 .5cqw #ffe657)}
+.ripple{height:3.2cqw;margin-top:-1.6cqw;filter:drop-shadow(0 0 .5cqw #9154ff)}
+@keyframes zap{0%{opacity:0;clip-path:inset(-50% 100% -50% 0)}20%{opacity:1;clip-path:inset(-50% -50% -50% 0)}70%{opacity:.87}100%{opacity:0}}
+.voltage{display:inline-flex;align-items:center;justify-content:center;color:#fff18b;padding:.11em .6em .17em .3em;background:#2a145e9e;border-radius:100px;font:800 .91em "Avenir Next",Arial,sans-serif;letter-spacing:.02em;gap:.1em}
+#hint .voltage .ico{transform:none}
+.school>.loot{background:#4e2a75;color:white;padding:.36em .78em .35em .52em;border-radius:100px}
+.training{display:grid;align-items:center;grid-template-columns:26% 1fr;gap:.85em 1em;padding:1em;border-radius:20px;color:#fff;background:radial-gradient(ellipse at 50% 0,#925bea,#4b2492 82%);border:2.5px solid var(--ink);box-shadow:inset 0 3px #ca97ff6b}
+.training .demo{aspect-ratio:1;display:grid;place-items:center;position:relative;max-height:100px}
+.training .demo>.ico{width:84%;height:84%;filter:drop-shadow(0 3px 0 #2c105e9c)}
+.training .skillTitle{display:flex;align-items:center;gap:.5em;font-size:1.19em;font-weight:900}
+.skillTitle .tag{font-size:.7em;background:#ffeb80;color:#623207}
+.training .values{display:flex;align-items:center;flex-wrap:wrap;gap:.32em;color:#f0e7ff;margin-top:.55em;font-size:.94em}
+.values strong{color:#ffec77}
+.values span{color:#eeb5ff}
+.training .skillInfo,.training .btn,.training .shortfall{grid-column:1/-1}
+.training .skillInfo{font-weight:700;font-size:.945em;line-height:1.47;text-align:left}
+.training .shortfall{text-align:center;color:#fae690}
+.training .btn:disabled{opacity:.93}
+.training .sample{position:absolute;inset:0;display:block;border-radius:16%;overflow:hidden;background:linear-gradient(125deg,#bbbfd8,#f3f4fa,#afb6d7);box-shadow:0 3px 0 #36175980,inset 0 2px #fff}
+.sample i{position:absolute;display:block;top:50%;left:13%;right:-10%;height:var(--sample);transform:translateY(-50%);background:#7548a3;border-radius:20rem 0 0 20rem}
+.sample i:nth-child(2){height:var(--rim);top:calc(50% - .765 * var(--sample))}
+.sample i:nth-child(3){height:var(--rim);top:calc(50% + .765 * var(--sample))}
+.sample .ico{position:absolute;top:50%;left:48%;transform:translate(-50%,-50%) rotate(-16deg);width:var(--sample);height:var(--sample)}
+.training.learned .demo{animation:pop .38s}
+.skillsGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.59em}
+.discipline{justify-content:flex-start;text-align:left;gap:.63em;border:2px solid #e3d6f1;border-radius:15px;background:white;padding:.67em .64em;box-shadow:0 2px #ddd0ed;min-width:0}
+.discipline[aria-pressed=true]{background:#efe4ff;border-color:#7d43d1;box-shadow:0 2px #7d43d1}
+.discipline>.ico{width:2.59em;height:2.59em}
+.discipline b{font-size:1em}
+.discipline small{display:flex;align-items:center;gap:.25em;font-size:.8em;color:#7a52b2;margin-top:.28em}
+.discipline.waiting{background:#f1edf6;color:#736483}
+.discipline.waiting>.ico{opacity:.73;filter:grayscale(.7)}
+.discipline.waiting[aria-pressed=true]{background:#ecddff}
+.discipline small .ico{width:1em;height:1em}
+@media(max-width:570px){
+ .actions{gap:1.43cqw}
+ .actions .bag{width:13%;border-radius:4cqw}
+ .actions .bag [data-icon]{width:1.94em;height:1.94em}
+ .actions .bag #bagcount{right:0;font-size:.76em}
+ .actions .learn,.actions .bulk{width:22.7%;font-size:3.76cqw;gap:.08em}
+ .actions .learn [data-icon],.actions .bulk .ico{display:none}
+ .actions .play{font-size:3.81cqw;gap:.18em}
+ .actions .play .cost{font-size:.8em;padding:.18em .29em}
+ .actions .play>.ico{width:.98em}
+ #hint:has(.voltage){font-size:3.05cqw}
+ .discipline{padding:.7em .47em;gap:.43em}
+ .discipline>.ico{width:2.4em;height:2.4em}
+ .training .skillTitle{font-size:1.13em}
+ .training .values{font-size:.9em}
+ .training{gap:.72em .8em}
+}
+@media(max-width:365px){
+ .discipline b{font-size:.924em}
+ .discipline>.ico{width:2em;height:2em}
+ .training{padding:.73em}
+ .training .skillTitle{font-size:1em}
+}
 </style>
 </head>
 <body>
@@ -579,7 +655,8 @@ button.dangerLink{color:#bc3562;text-decoration:underline;text-underline-offset:
 </div>
 </article>
 <div class="actions">
-<button class="large bag" data-go="bag"><span data-icon="bag"></span>가방<span id="bagcount"></span></button>
+<button class="large bag" data-go="bag" aria-label="내 가방" title="내 가방"><span data-icon="bag"></span><span id="bagcount"></span></button>
+<button id="skillsBtn" class="large learn" data-go="skills" aria-label="긁기 기술 강화"><span data-icon="scraper"></span><span>긁기 기술<small id="brushLv"></small></span></button>
 <button class="large bulk" id="bulk" data-go="batch"></button>
 <button class="large play" id="play" data-action="play"></button>
 </div>
@@ -588,6 +665,7 @@ button.dangerLink{color:#bc3562;text-decoration:underline;text-underline-offset:
 <nav class="side right" id="right" aria-label="고양이와 상점"></nav>
 </main>
 </div>
+<div id="marker" aria-hidden="true" hidden><div class="outline"><i></i><i></i></div><span data-icon="coin"></span></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <dialog id="modal" aria-labelledby="sheetTitle"></dialog>
 <div id="notice" role="status" aria-live="polite"></div>
@@ -779,6 +857,16 @@ Object.assign(icons,{
  badge:icons.medal+at(icons.up,50,41,.48),
  halo:icons.crown+spark(80,24,24)+spark(37,71,17)
 });
+Object.assign(icons,{
+ scraper:line('M12 87L56 85M28 72H88','#572c79',11)+line('M12 87L56 85M28 72H88','#ffe794',5)+group('translate(58 42) rotate(-27) scale(.76 .65) translate(-50 -50)',coin('#582048'))+spark(21,33,24,'#fff9c4',ink,2),
+ force:group('rotate(-35 50 50)',rect(40,43,20,52,8,'#ed9143',ink,5)+rect(14,10,72,39,9,lilac,ink,5)+rect(16,14,12,31,4,'#fff5c4',ink,3)+line('M76 18V39','#7848b9',5))+spark(19,68,22,gold,ink,3)+spark(36,79,13,gold,ink,2),
+ claw:group('rotate(-12 50 50)',[0,1,2].map(i=>group('translate('+(i*23)+' '+(i===1?-5:3)+')',paint('M7 89Q7 49 40 12L49 26Q24 47 7 89Z',i===1?gold:'url(#aqua)',4.8))).join('')),
+ touchCoin:at(icons.coin,38,40,.81)+group('translate(38 36) rotate(-15 28 26) scale(.62)',paint('M30 64L14 50Q4 38 18 36L34 46V14Q36 2 47 11V35Q54 27 61 37Q72 32 77 43Q88 40 88 54L83 72 75 89H43Z','#fff8da',7)),
+ turbo:line('M6 32H47M12 49H36M7 68H45',ink,12)+line('M6 32H47M12 49H36M7 68H45','#ffbb33',5)+circ(57,50,37,pink,ink,5)+circ(57,50,27,'#fff9cd',ink,3)+line('M58 31V51L73 47',ink,6)+spark(80,22,22),
+ pulse:[39,27,14].map((r,i)=>circ(50,50,r,[lilac,'#ffe2f4',pink][i],ink,4)).join('')+spark(50,50,17,'white')+line('M9 9L18 18M91 9L82 18M9 91L18 82M91 91L82 82',ink,5),
+ bundle:at(icons.stack,43,44,.85)+at(icons.coin,72,68,.55),
+ flash:paint('M49 5H82L57 40H83L23 95 39 57H15Z',gold,6)+line('M54 13L33 43','#fff7c2',6)+spark(16,22,19,'#fff7a6',ink,2)+spark(85,74,20,'#fff7a6',ink,2)
+});
 
 const cats=[
  ['삼색이',0,0,'white','#ffae36','#594459',''],
@@ -881,9 +969,51 @@ for(const [k,[lv,name,desc,uses,currency,cost]] of Object.entries(extensions)){
  if(uses)emptyBuff[k]=0;
  if(currency)shop.push([k,1,currency,cost]);
 }
+// Each skill has its own rank. Purchasing one rank never spends house levels.
+const techniques={
+ width:{name:'스크래처 크기',art:'scraper',at:1,start:1,cap:10,price:150,detail:'누르고 문지를 때 은박이 벗겨지는 폭이 넓어져요.',rate:n=>100+15*(n-1),stat:v=>'지름 '+v+'%'},
+ force:{name:'긁는 힘',art:'force',at:1,start:1,cap:10,price:180,detail:'각 칸에서 이만큼만 벗겨도 그림이 모두 드러나요. 낮을수록 더 빨리 열려요.',rate:n=>40-3*(n-1),stat:v=>'필요 면적 '+v+'%'},
+ claw:{name:'냥이 발톱',art:'claw',at:1,start:0,cap:5,price:450,detail:'문지르는 방향을 따라 양옆에 두 줄을 더 긁어요. 추가 줄의 폭은 스크래처 크기를 따라가요.',rate:n=>n?10+10*n:0,stat:v=>'옆줄 폭 '+v+'%'},
+ hand:{name:'손끝 보너스',art:'touchCoin',at:1,start:0,cap:10,price:350,detail:'직접 문지르거나 눌러서 연 칸마다 코인을 모아 복권 완성 시 받아요. 번개와 충격파로 열린 칸은 제외돼요.',rate:n=>2*n,stat:v=>'한 칸 +'+v+'코인'},
+ speed:{name:'한 번에 긁기',art:'turbo',at:2,start:1,cap:7,price:350,detail:'한 번에 긁기를 눌렀을 때 은박이 지워지는 속도예요. 애니메이션을 끄면 즉시 열려요.',rate:n=>n?(n+1)/2:0,stat:v=>'속도 ×'+v},
+ wave:{name:'탭 충격파',art:'pulse',at:3,start:0,cap:5,price:550,detail:'한 칸을 누르면 상하좌우로 충격파가 퍼져 이웃 칸의 가까운 가장자리부터 벗겨져요.',rate:n=>n*7,stat:v=>'주변 '+v+'%'},
+ bulk:{name:'묶음 긁기',art:'bundle',at:4,start:1,cap:10,price:700,detail:'묶음으로 구매하는 복권의 장당 가격을 낮춰요. 무료권과 이미 받은 한 장은 차감하지 않아요.',rate:n=>100-2*(n-1),stat:v=>'한 장 '+v+'코인'},
+ bolt:{name:'연쇄 번개',art:'flash',at:5,start:0,cap:5,price:900,detail:'직접 연 칸이 쌓이면 가까운 한 칸을 번개로 열어요. 남은 충전은 다음 복권으로 이어져요.',rate:n=>n?7-n:0,stat:v=>'직접 '+v+'칸마다'}
+};
+const abilityKeys=Object.keys(techniques);
+const initialRanks=lv=>Object.fromEntries(abilityKeys.map(k=>[k,techniques[k].at<=lv?techniques[k].start:0]));
+const skillEffect=k=>techniques[k].rate(G.ranks[k]);
+const rankPrice=(k,n=G.ranks[k])=>{
+ const t=techniques[k];
+ if(n>=t.cap)return 0;
+ const step=n-t.start;
+ return Math.round(t.price*(t.cap===5?3:2)**step/10)*10;
+};
+function learnSkill(k){
+ if(!Object.hasOwn(techniques,k))return false;
+ const t=techniques[k],fee=rankPrice(k);
+ if(t.at>G.level||!fee||G.res.coin<fee)return false;
+ G.res.coin-=fee;
+ G.ranks[k]++;
+ return true;
+}
+const skillValue=(k,n=G.ranks[k])=>n?techniques[k].stat(techniques[k].rate(n)):'미습득';
+function countDirect(c){
+ c.handCoins+=skillEffect('hand');
+ if(G.ranks.bolt)G.boltCharge=Math.min(6,G.boltCharge+1);
+}
+function nearestClosed(i,cols,available){
+ const row=Math.floor(i/cols),col=i%cols;
+ const dist=n=>Math.abs(row-Math.floor(n/cols))+Math.abs(col-n%cols);
+ let best=-1;
+ for(const n of available)if(best===-1||dist(n)<dist(best))best=n;
+ return best;
+}
+
 const batchSteps=[[4,3],[10,5],[18,10],[30,20],[50,30],[70,50],[90,100]];
 const batchLimit=lv=>batchSteps.reduce((n,[req,q])=>lv>=req?q:n,1);
 const unlocks=[
+ ...['wave','bolt'].map(k=>({lv:techniques[k].at,name:techniques[k].name,icon:techniques[k].art,desc:techniques[k].detail,go:'skills',ability:k})),
  {lv:2,name:'한 번에 긁기',icon:'fast',desc:'버튼 한 번으로 복권 한 장을 모두 열어요.'},
  ...formats.slice(1).map((f,i)=>({lv:f.lv,name:f.count+'칸 복권',icon:'ticket',desc:'기본 당첨금 +'+f.bonus+'%',go:'types'})),
  ...batchSteps.map(([lv,n])=>({lv,name:n+'장 묶음 긁기',icon:'stack',desc:'한 번에 최대 '+n+'장을 구매하고 긁어요.',go:'batch'})),
@@ -906,6 +1036,7 @@ function levelUp(){
  if(!cost||G.res.coin<cost)return false;
  const size=unlocked(G.level);
  G.res.coin-=cost;G.level++;
+ for(const k of abilityKeys)if(techniques[k].at===G.level)G.ranks[k]=techniques[k].start;
  grant(levelReward(G.level));
  if(unlocked(G.level)>size)G.size=unlocked(G.level);
  const c=G.card;
@@ -932,7 +1063,7 @@ function makeCard(no,paid,kind=0,size=0,lv=1){
   cells.push(pool.splice(randomInt(pool.length),1)[0]);
  }
  for(let i=cells.length-1;i>0;i--){const j=randomInt(i+1);[cells[i],cells[j]]=[cells[j],cells[i]]}
- return {no,cells,paid,kind,size,lv,started:false,open:0,prize:0,refund:0,extra:0,loot:{},roll:0,minutes:0};
+ return {no,cells,paid,kind,size,lv,handCoins:0,started:false,open:0,prize:0,refund:0,extra:0,loot:{},roll:0,minutes:0};
 }
 function chooseCard(kind,size){
  if(!availableAt(kind,G.level)||!Number.isInteger(size)||!formats[size]||size>unlocked(G.level))return false;
@@ -960,10 +1091,15 @@ function migrate(s){
   }
   if(!s.card.started)s.card.lv=s.level;
  }
+ if(s?.v===3&&s.card&&Array.isArray(s.history)){
+  s.v=4;s.ranks=initialRanks(s.level);s.boltCharge=0;
+  for(const h of [s.card,...s.history])h.handCoins=0;
+  if(s.lastBatch){s.lastBatch.handCoins=0;s.lastBatch.unit=100}
+ }
  return s;
 }
 function fresh(){
- return {v:3,kind:0,size:0,totals:types.map(()=>0),haloCount:0,lastBatch:null,name:'초보 집사',res:{...emptyRes,coin:1500,gem:100,ticket:0,fish:2,double:1,boost:1,shield:1},
+ return {v:4,ranks:initialRanks(1),boltCharge:0,kind:0,size:0,totals:types.map(()=>0),haloCount:0,lastBatch:null,name:'초보 집사',res:{...emptyRes,coin:1500,gem:100,ticket:0,fish:2,double:1,boost:1,shield:1},
  level:1,active:0,roster:[1,...Array(11).fill(0)],pity:0,
  stats:{plays:0,wins:0,won:0,best:0,pulls:0,used:0,enhanced:0,days:0},
  sound:true,motion:true,trip:null,day:newDay(),badges:[],buff:{...emptyBuff},
@@ -1023,7 +1159,7 @@ function settle(c){
  const count=++G.totals[c.kind],won=w>=0,prev=G.history[0];
  c.prize=base*(a.double?2:1)+Math.floor(base*(t===2?v:0)/100);
  c.refund=!won&&c.paid&&a.shield?100:0;
- c.extra=income*(a.boost?2:1)+(t===0?v:0)+Math.floor(income*(t===1?v:0)/100);
+ c.extra=c.handCoins+income*(a.boost?2:1)+(t===0?v:0)+Math.floor(income*(t===1?v:0)/100);
  c.loot={};c.roll=0;c.minutes=0;
  const bonus=(key,n)=>{c.loot[key]=(c.loot[key]||0)+n};
  switch(type.symbol){
@@ -1055,14 +1191,15 @@ function settle(c){
  counter('plays');if(won)counter('wins');
  G.stats.won+=c.prize;G.stats.best=Math.max(c.prize,G.stats.best);
  G.res.coin+=c.prize+c.extra+c.refund;grant(c.loot);
- G.history.unshift({no:c.no,kind:c.kind,size:c.size,lv:c.lv,at:timeLabel(),prize:c.prize,extra:c.extra,refund:c.refund,loot:c.loot,roll:c.roll,minutes:c.minutes,paid:c.paid,w});
+ G.history.unshift({no:c.no,handCoins:c.handCoins,kind:c.kind,size:c.size,lv:c.lv,at:timeLabel(),prize:c.prize,extra:c.extra,refund:c.refund,loot:c.loot,roll:c.roll,minutes:c.minutes,paid:c.paid,w});
  G.history.length=Math.min(30,G.history.length);
  return {w};
 }
-function reveal(index){
+function reveal(index,manual=false){
  const c=G.card,bit=1<<index;
  if(index<0||index>=c.cells.length||!Number.isInteger(index)||c.open&bit)return;
  dayCheck();c.started=true;c.open|=bit;
+ if(manual)countDirect(c);
  if(completed(c))return settle(c);
 }
 function nextCard(){
@@ -1075,21 +1212,21 @@ function nextCard(){
 }
 function quote(n){
  const current=Number(!completed(G.card)),need=n-current;
- const free=Math.min(need,G.res.ticket),cost=(need-free)*100;
- return {current,free,cost,ok:Number.isInteger(n)&&n>=2&&n<=batchLimit(G.level)&&G.res.coin>=cost};
+ const free=Math.min(need,G.res.ticket),unit=G.level<4?100:skillEffect("bulk"),cost=(need-free)*unit;
+ return {current,free,cost,unit,ok:Number.isInteger(n)&&n>=2&&n<=batchLimit(G.level)&&G.res.coin>=cost};
 }
 function batch(n){
- const {current,free,cost,ok}=quote(n);
+ const {current,free,cost,unit,ok}=quote(n);
  if(!ok)return null;
  dayCheck();
- const report={n,current,free,cost,wins:0,high:0,total:0,prizes:0,income:0,refund:0,loot:{},first:G.card.no+1-current,minutes:0};
+ const report={n,current,free,cost,unit,handCoins:0,wins:0,high:0,total:0,prizes:0,income:0,refund:0,loot:{},first:G.card.no+1-current,minutes:0};
  G.res.coin-=cost;G.res.ticket-=free;
  for(let i=0;i<n;i++){
   if(i>=current)G.card=makeCard(G.card.no+1,i>=current+free,G.kind,G.size,G.level);
   const c=G.card;c.started=true;c.open=(1<<c.cells.length)-1;
   settle(c);
   if(c.prize)report.wins++;
-  report.prizes+=c.prize;report.income+=c.extra;report.refund+=c.refund;
+  report.handCoins+=c.handCoins;report.prizes+=c.prize;report.income+=c.extra;report.refund+=c.refund;
   report.high=Math.max(report.high,c.prize);report.minutes+=c.minutes;
   for(const [k,q] of Object.entries(c.loot))report.loot[k]=(report.loot[k]||0)+q;
  }
@@ -1186,8 +1323,13 @@ function valid(s){
  const shape=(o,keys)=>o&&Object.keys(o).length===keys.length&&keys.every(k=>num(o[k]));
  const indexes=(a,n)=>arr(a,n)&&new Set(a).size===a.length&&a.every(i=>num(i,n-1));
  const flag=x=>typeof x==='boolean';
- if(!s||s.v!==3||!availableAt(s.kind,s.level)||!num(s.size,unlocked(s.level))||!str(s.name,10)||!s.name.trim()||!shape(s.res,Object.keys(things))||!shape(s.stats,['plays','wins','won','best','pulls','used','enhanced','days'])||
+ if(!s||s.v!==4||!availableAt(s.kind,s.level)||!num(s.size,unlocked(s.level))||!str(s.name,10)||!s.name.trim()||!shape(s.res,Object.keys(things))||!shape(s.stats,['plays','wins','won','best','pulls','used','enhanced','days'])||
  !num(s.level,99)||!s.level||!num(s.active,11)||!arr(s.roster,12)||s.roster.length!==12||!s.roster.every(x=>num(x,5))||!s.roster[s.active]||!num(s.pity,9)||!flag(s.sound)||!flag(s.motion))return false;
+ if(!shape(s.ranks,abilityKeys)||!num(s.boltCharge,6)||(!s.ranks.bolt&&s.boltCharge))return false;
+ if(abilityKeys.some(k=>{
+   const t=techniques[k],r=s.ranks[k];
+   return s.level<t.at?r!==0:(r<t.start||r>t.cap);
+ }))return false;
  if(!indexes(s.badges,badges.length)||!indexes(s.day.claims,missions.length)||!str(s.day.date)||!flag(s.day.bonus)||!flag(s.day.checked)||!missions.every(([k])=>num(s.day[k]))||!shape(s.buff,Object.keys(emptyBuff))||Object.keys(s.buff).some(k=>s.buff[k]>(extensions[k]?.[3]||(k==='boost'?5:1))||(s.buff[k]&&s.level<lockLevel(k))))return false;
  if(s.trip!=null&&(!num(s.trip.id,2)||!num(s.trip.end,10000000000000)))return false;
  const c=s.card;
@@ -1195,8 +1337,8 @@ function valid(s){
  if(Object.keys(extensions).some(k=>s.level<lockLevel(k)&&s.res[k]))return false;
  const bag=o=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).every(k=>['ticket','gem','fish'].includes(k)&&num(o[k]));
  const r=s.lastBatch;
- if(r!==null&&(!bag(r.loot)||!num(r.n,batchLimit(s.level))||r.n<2||!num(r.wins,r.n)||![r.first,r.cost,r.total,r.high,r.prizes,r.income,r.refund,r.minutes,r.current,r.free].every(x=>num(x))))return false;
- const ticketFields=h=>availableAt(h.kind,h.lv)&&num(h.lv,s.level)&&h.lv>=1&&num(h.size,unlocked(h.lv))&&bag(h.loot)&&num(h.roll,6)&&num(h.minutes,5);
+ if(r!==null&&(!bag(r.loot)||!num(r.handCoins,240)||!num(r.unit,100)||r.unit<82||!num(r.n,batchLimit(s.level))||r.n<2||!num(r.wins,r.n)||![r.first,r.cost,r.total,r.high,r.prizes,r.income,r.refund,r.minutes,r.current,r.free].every(x=>num(x))))return false;
+ const ticketFields=h=>num(h.handCoins,240)&&availableAt(h.kind,h.lv)&&num(h.lv,s.level)&&h.lv>=1&&num(h.size,unlocked(h.lv))&&bag(h.loot)&&num(h.roll,6)&&num(h.minutes,5);
  if(!ticketFields(c)||!flag(c.started)||(!c.started&&c.open!==0)||!arr(c.cells,12)||c.cells.length!==formats[c.size].count||!c.cells.every(n=>num(n,5))||!num(c.open,(1<<c.cells.length)-1)||!flag(c.paid)||![c.no,c.prize,c.refund,c.extra].every(x=>num(x))||s.stats.plays!==c.no-(completed(c)?0:1))return false;
  const counts=prizes.map((_,i)=>c.cells.filter(x=>x===i).length);
  if(counts.some(n=>n>3)||counts.filter(n=>n===3).length>1)return false;
@@ -1205,14 +1347,14 @@ function valid(s){
  }catch{return false}
 }
 
-const STORAGE='nyang-lucky-card-v3';
+const STORAGE='nyang-lucky-card-v4';
 let stored='',available=true;
 function readStore(key=STORAGE){
  try{return localStorage.getItem(key)||''}catch{available=false;return ''}
 }
 function decode(raw){try{const obj=migrate(JSON.parse(raw));return valid(obj)?obj:null}catch{return null}}
 stored=readStore();
-let G=decode(stored)||decode(readStore('nyang-lucky-card-v2'))||decode(readStore('nyang-lucky-card-v1'))||fresh();
+let G=decode(stored)||decode(readStore('nyang-lucky-card-v3'))||decode(readStore('nyang-lucky-card-v2'))||decode(readStore('nyang-lucky-card-v1'))||fresh();
 const board=$('board'),modal=$('modal'),money=n=>n.toLocaleString('ko-KR');
 const loot=o=>Object.entries(o).map(([k,n])=>`<span class="loot">${icon(k)}${money(n)}</span>`).join('');
 const quantity=(k,n)=>loot({[k]:n});
@@ -1311,6 +1453,7 @@ function chromeUI(){
  $('audio').setAttribute('aria-pressed',G.sound);
  document.body.classList.toggle('still',!motion());
  const bagTotal=items.reduce((a,k)=>a+G.res[k],0);
+ $('brushLv').textContent='크기 Lv. '+G.ranks.width;
  $('bagcount').textContent=bagTotal>99?'99+':bagTotal;
  const on=Object.keys(G.buff).filter(k=>G.buff[k]);
  $('buffs').innerHTML=on.slice(0,3).map(k=>`<button data-go="bag" aria-label="${things[k][0]} 적용 중">${icon(k)}</button>`).join('')+(on.length>3?'<button data-go="bag">+'+(on.length-3)+'</button>':'');
@@ -1338,6 +1481,9 @@ function updateResult(){
  }
  $('play').innerHTML=caption;$('play').disabled=!!auto;
  $('message').innerHTML=pawprint+text+pawprint;
+ if(!done&&G.ranks.bolt)hint=chargeLine()+hint;
+ if(done&&c.handCoins)hint='긁기 수입 +'+money(c.extra)+' · 손끝 +'+c.handCoins+' 포함'+(c.roll?' · ×'+c.roll:'')+loot(c.loot);
+ board.classList.toggle('finished',done);
  $('hint').innerHTML=hint;
 }
 function refresh(){chromeUI();updateResult()}
@@ -1385,6 +1531,7 @@ function coat(canvas,idx){
 let epoch=0,drag=null,auto=false,blocks=[],timers=[],cooldown=0;
 function later(fn,ms){const id=setTimeout(()=>{timers=timers.filter(a=>a!==id);fn()},ms);timers.push(id)}
 function buildBoard(){
+ hideTool();board.parentElement.querySelectorAll('.trace').forEach(t=>t.remove());
  timers.forEach(clearTimeout);timers=[];epoch++;drag=null;auto=false;
  const card=G.card,layout=formats[card.size];
  const t=types[card.kind];
@@ -1412,18 +1559,6 @@ function markOpen(i,el){
  el.setAttribute('aria-label',(i+1)+'번째 칸 '+(G.card.kind>=3&&G.card.cells[i]===0?types[G.card.kind].name:prizes[G.card.cells[i]][1]));
  el.setAttribute('aria-disabled','true');el.tabIndex=-1;
 }
-function openOne(i){
- if(G.card.open&(1<<i))return;
- const result=reveal(i);
- markOpen(i,blocks[i].el);
- save();
- if(!result){sound('open');return}
- auto=false;drag=null;cooldown=performance.now()+325;
- refresh();
- const r=board.getBoundingClientRect();
- if(result.w>=0)burst(r.left+r.width/2,r.top+r.height*.54,true);
- sound(result.w>=0?'win':'miss');
-}
 function erase(b,x,y,u,v,r){
  const ctx=b.ctx,w=b.cv.width,h=b.cv.height;
  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.lineWidth=2*r;ctx.stroke();
@@ -1434,23 +1569,122 @@ function erase(b,x,y,u,v,r){
   ctx.beginPath();ctx.moveTo(x+o,y+a);ctx.lineTo(u+o,v+a);ctx.lineWidth=2+Math.random()*3;ctx.stroke();
  }
 }
+const marker=$('marker');
+const radiusFor=z=>Math.min(z.width,z.height)*.212*skillEffect('width')/100;
+function trackTool(p,dx=0,dy=0){
+ if(auto||modal.open||completed(G.card))return hideTool();
+ const rect=board.getBoundingClientRect();
+ if(p.x<rect.left||p.x>rect.right||p.y<rect.top||p.y>rect.bottom)return hideTool();
+ const r=radiusFor(blocks[0].el.getBoundingClientRect());
+ if(dx||dy)marker.style.setProperty('--angle',Math.atan2(dy,dx)+'rad');
+ marker.style.left=p.x+'px';marker.style.top=p.y+'px';
+ marker.style.width=marker.style.height=2*r+'px';
+ marker.style.setProperty('--flank',skillEffect('claw')+'%');
+ marker.classList.toggle('withClaws',!!G.ranks.claw);
+ marker.hidden=false;
+}
+function hideTool(){marker.hidden=true}
+function effectLine(i,j,lightning){
+ if(!motion())return;
+ const a=blocks[i].el.getBoundingClientRect(),b=blocks[j].el.getBoundingClientRect(),parent=board.parentElement;
+ const z=parent.getBoundingClientRect();
+ const x1=a.left+a.width/2-z.left-parent.clientLeft,y1=a.top+a.height/2-z.top-parent.clientTop;
+ const dx=b.left+b.width/2-z.left-parent.clientLeft,dy=b.top+b.height/2-z.top-parent.clientTop;
+ const node=document.createElement('div');
+ node.className='trace '+(lightning?'arc':'ripple');
+ node.style.cssText='left:'+x1+'px;top:'+y1+'px;width:'+Math.hypot(dx-x1,dy-y1)+'px;transform:rotate('+Math.atan2(dy-y1,dx-x1)+'rad)';
+ const d=lightning?'M0 10L21 7 34 16 47 2 59 13 78 6 100 10':'M0 10L100 10';
+ node.innerHTML=svg(line(d,lightning?'#ff9717':'#995fff',7)+line(d,lightning?'#fffc93':'#f8eeff',3.5)+spark(100,10,15,'#fffbd2'),'0 0 100 20').replace('<svg ','<svg preserveAspectRatio="none" ');
+ parent.append(node);setTimeout(()=>node.remove(),430);
+}
+function chargeLine(){
+ if(!G.ranks.bolt||completed(G.card))return '';
+ const needed=skillEffect('bolt');
+ return '<span class="voltage">'+icon('flash')+Math.min(needed,G.boltCharge)+'/'+needed+'</span>';
+}
+function readyToReveal(b){return b.count*100>=b.points.length*skillEffect('force')}
+function readyCell(i){return i>=0&&i<blocks.length&&!(G.card.open&(1<<i))&&!blocks[i].busy}
+function chainFrom(i){
+ if(!G.ranks.bolt||G.boltCharge<skillEffect('bolt'))return;
+ const n=nearestClosed(i,formats[G.card.size].cols,blocks.map((_,j)=>j).filter(readyCell));
+ if(n<0)return;
+ G.boltCharge=0;effectLine(i,n,true);openOne(n,false);
+}
+function openOne(i,manual=false){
+ if(G.card.open&(1<<i))return;
+ const result=reveal(i,manual);
+ markOpen(i,blocks[i].el);
+ if(manual&&!result)chainFrom(i);
+ save();
+ if(!result){
+  if(!completed(G.card)){
+   if(!auto&&G.ranks.bolt)updateResult();
+   sound('open');
+  }
+  return;
+ }
+ hideTool();auto=false;drag=null;cooldown=performance.now()+325;
+ refresh();
+ const r=board.getBoundingClientRect();
+ if(result.w>=0)burst(r.left+r.width/2,r.top+r.height*.54,true);
+ sound(result.w>=0?'win':'miss');
+}
+function waveFrom(i){
+ const part=skillEffect('wave')/100;
+ if(!part)return;
+ const cols=formats[G.card.size].cols;
+ for(const j of [i-1,i+1,i-cols,i+cols]){
+  if(!readyCell(j)||Math.abs(j-i)===1&&Math.floor(j/cols)!==Math.floor(i/cols))continue;
+  const b=blocks[j],vertical=Math.abs(j-i)===cols,low=j>i;
+  const x=vertical||low?0:1-part,y=!vertical||low?0:1-part;
+  const w=vertical?1:part,h=vertical?part:1;
+  b.ctx.fillRect(x*b.cv.width,y*b.cv.height,w*b.cv.width,h*b.cv.height);
+  for(let m=0;m<b.points.length;m++){
+   const px=(m%40+.5)/40,py=(Math.floor(m/40)+.5)/28;
+   if(!b.points[m]&&px>=x&&px<=x+w&&py>=y&&py<=y+h){b.points[m]=1;b.count++}
+  }
+  effectLine(i,j,false);
+  if(readyToReveal(b))openOne(j,false);
+ }
+}
+function tapCell(i){
+ if(!readyCell(i)||auto)return;
+ G.card.started=true;
+ waveFrom(i);
+ wipe(i);
+}
+function eraseStrip(b,z,from,dx,dy,dist,radius){
+ const x=from.x-z.left,y=from.y-z.top;
+ if(Math.max(x,x+dx)<-radius||Math.min(x,x+dx)>z.width+radius||Math.max(y,y+dy)<-radius||Math.min(y,y+dy)>z.height+radius)return;
+ const scale=b.cv.width/z.width;
+ erase(b,x*scale,y*scale,(x+dx)*scale,(y+dy)*scale,radius*scale);
+ for(let m=0;m<b.points.length;m++){
+  if(b.points[m])continue;
+  const a=(m%40+.5)*z.width/40-x,c=(Math.floor(m/40)+.5)*z.height/28-y;
+  const t=dist?Math.max(0,Math.min(1,(a*dx+c*dy)/(dist*dist))):0;
+  if((a-dx*t)**2+(c-dy*t)**2<=radius*radius){b.points[m]=1;b.count++}
+ }
+}
 function rub(from,to){
  let touched=false;
  const dx=to.x-from.x,dy=to.y-from.y,dist=Math.hypot(dx,dy);
+ if(!dist)return;
+ const side=skillEffect('claw')/100;
  for(let i=0;i<blocks.length;i++){
-  const b=blocks[i];
-  if(G.card.open&(1<<i)||b.busy)continue;
-  const z=b.el.getBoundingClientRect(),radius=Math.min(z.width,z.height)*.212;
-  if(Math.max(from.x,to.x)<z.left-radius||Math.min(from.x,to.x)>z.right+radius||Math.max(from.y,to.y)<z.top-radius||Math.min(from.y,to.y)>z.bottom+radius)continue;
-  const scale=b.cv.width/z.width,r=radius*scale,x=from.x-z.left,y=from.y-z.top;
-  erase(b,x*scale,y*scale,(x+dx)*scale,(y+dy)*scale,r);
-  for(let m=0;m<b.points.length;m++){
-   if(b.points[m])continue;
-   const a=(m%40+.5)*z.width/40-x,c=(Math.floor(m/40)+.5)*z.height/28-y;
-   const t=dist?Math.max(0,Math.min(1,(a*dx+c*dy)/(dist*dist))):0;
-   if((a-dx*t)**2+(c-dy*t)**2<=radius*radius){b.points[m]=1;b.count++;touched=true}
+  if(!readyCell(i))continue;
+  const b=blocks[i],z=b.el.getBoundingClientRect(),radius=radiusFor(z),old=b.count;
+  eraseStrip(b,z,from,dx,dy,dist,radius);
+  if(side){
+   for(const sign of [-1,1]){
+    const offset=sign*radius*1.53;
+    const start={x:from.x-dy/dist*offset,y:from.y+dx/dist*offset};
+    eraseStrip(b,z,start,dx,dy,dist,radius*side);
+   }
   }
-  if(b.count>=b.points.length*.405)openOne(i);
+  if(b.count>old){
+   touched=true;
+   if(readyToReveal(b))openOne(i,true);
+  }
  }
  if(touched){if(!G.card.started){G.card.started=true;save()}burst(to.x,to.y);scratchSound()}
 }
@@ -1458,18 +1692,18 @@ function wipe(i,quick=false){
  if(G.card.open&(1<<i)||blocks[i].busy)return;
  const b=blocks[i];b.busy=true;
  if(!G.card.started){G.card.started=true;save()}
- if(!motion()){openOne(i);return}
+ if(!motion()){openOne(i,!quick);return}
  const start=performance.now(),token=epoch;
  let last=0;const {width:w,height:h}=b.cv;
  function frame(now){
   if(epoch!==token||G.card.open&(1<<i))return;
-  const p=Math.min(1,Math.max(0,(now-start)/(quick?180:245)));
+  const p=Math.min(1,Math.max(0,(now-start)/(quick?180/skillEffect('speed'):245)));
   for(let a=last;a<=p;a+=.024){
    const px=(a*1.42-.16)*w;
    erase(b,px+.14*w,0,px-.14*w,h,w*.069);
   }
   last=p;
-  if(p>=1)openOne(i);else requestAnimationFrame(frame)
+  if(p>=1)openOne(i,!quick);else requestAnimationFrame(frame)
  }
  requestAnimationFrame(frame);
 }
@@ -1482,9 +1716,9 @@ function play(){
   $('ticket').classList.remove('deal');void $('ticket').offsetWidth;$('ticket').classList.add('deal');return;
  }
  if(G.level<2){show('growth');return}
- auto=true;$('play').disabled=true;$('play').textContent='긁는 중…';
+ hideTool();auto=true;$('play').disabled=true;$('play').textContent='긁는 중…';
  const remaining=blocks.map((_,i)=>i).filter(i=>!(G.card.open&(1<<i))&&!blocks[i].busy);
- remaining.forEach((i,j)=>later(()=>wipe(i,true),motion()?j*83:0));
+ remaining.forEach((i,j)=>later(()=>wipe(i,true),motion()?j*83/skillEffect('speed'):0));
 }
 function point(e){return {x:e.clientX,y:e.clientY}}
 board.addEventListener('pointerdown',e=>{
@@ -1492,34 +1726,41 @@ board.addEventListener('pointerdown',e=>{
  initAudio();e.preventDefault();
  const i=e.target.closest('.cell')?.dataset.cell;
  drag={id:e.pointerId,i:i===undefined?-1:+i,prev:point(e),origin:point(e),moved:false};
- board.setPointerCapture(e.pointerId);rub(drag.prev,drag.prev);
+ board.setPointerCapture(e.pointerId);trackTool(drag.prev);
 });
 board.addEventListener('pointermove',e=>{
- if(!drag||drag.id!==e.pointerId)return;
+ if(!drag){if(e.pointerType!=='touch')trackTool(point(e),e.movementX,e.movementY);return}
+ if(drag.id!==e.pointerId)return;
  const end=point(e);
  if(Math.hypot(end.x-drag.origin.x,end.y-drag.origin.y)>6)drag.moved=true;
+ trackTool(end,end.x-drag.prev.x,end.y-drag.prev.y);
+ if(!drag.moved)return;
  const start=drag.prev;drag.prev=end;rub(start,end);
 });
 board.addEventListener('pointerup',e=>{
  if(!drag||drag.id!==e.pointerId)return;
- const {i,moved}=drag;drag=null;
- if(!moved&&i>=0)wipe(i);
+ const {i,moved,prev}=drag;drag=null;hideTool();
+ if(!moved&&i>=0)tapCell(i);
+ else if(moved)rub(prev,point(e));
 });
-for(const type of ['pointercancel','lostpointercapture'])board.addEventListener(type,e=>{if(drag?.id===e.pointerId)drag=null});
+for(const type of ['pointercancel','lostpointercapture'])board.addEventListener(type,e=>{if(drag?.id===e.pointerId){drag=null;hideTool()}});
+board.addEventListener('pointerleave',hideTool);
+window.addEventListener('blur',()=>{hideTool();drag=null});
+window.addEventListener('resize',hideTool);
+window.addEventListener('scroll',hideTool);
 board.addEventListener('click',e=>{
  const el=e.target.closest('.cell');
- if(el&&e.detail===0&&!auto){initAudio();wipe(+el.dataset.cell)}
+ if(el&&e.detail===0&&!auto){initAudio();tapCell(+el.dataset.cell)}
 });
 function init(){
  document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
  menu.forEach(([key,name],i)=>$(i<3?'left':'right').insertAdjacentHTML('beforeend',`<button data-go="${key}"><span class="tile">${icon(key)}</span>${name}</button>`));
  $('title').innerHTML=titleArt();$('paper').innerHTML=paper();$('art').innerHTML=heroArt();drawSky();
- const custom=svg(group('rotate(-27 50 50)',coin()),'0 0 100 100').replace('<svg ','<svg width="38" height="38" ').replaceAll('url(#gold)','#ffda39');
- board.style.cursor='url("data:image/svg+xml,'+encodeURIComponent(custom)+'") 19 19, crosshair';
  dayCheck();save();buildBoard();
  if(!available)toast('이 브라우저는 자동 저장을 지원하지 않아요. 설정에서 파일로 저장하세요.',5000);
 }
 const headings={
+ skills:['scraper','긁기 기술'],
  growth:['up','레벨 업'],batch:['stack','묶음 긁기'],batchResult:['stack','묶음 결과'],
  types:['ticket','복권 고르기'],
  day:['day','출석부'],quest:['quest','오늘의 미션'],awards:['awards','업적'],gacha:['gacha','냥이 뽑기'],
@@ -1541,6 +1782,41 @@ function catBox(id,owned,subtitle='',cls='',action='detail',i=0){
 }
 let scene='',focusId=0,pulled=[],candidate=null;
 let draftKind=0,draftSize=0;
+let selectedSkill='width';
+function techniqueView(){
+ const key=selectedSkill,t=techniques[key],n=G.ranks[key];
+ const locked=G.level<t.at,fee=rankPrice(key),atMax=n>=t.cap;
+ const before=skillValue(key),after=skillValue(key,n+1);
+ const cost=locked?go('growth','집사 Lv. '+t.at+'에서 열기','btn wide violet'):
+ atMax?button('최고 단계 달성','train',key,'btn wide',true):
+ button((n?'강화':'배우기')+' '+quantity('coin',fee),'train',key,'btn wide',G.res.coin<fee);
+ const cards=abilityKeys.map(k=>{
+  const spec=techniques[k],rank=G.ranks[k],lock=G.level<spec.at;
+  return `<button class="discipline ${lock?'waiting':''}" data-action="focusSkill" data-arg="${k}" aria-pressed="${k===key}">
+   ${icon(spec.art)}<span><b>${spec.name}</b><small>${lock?icon('lock')+'집사 Lv. '+spec.at:rank?'Lv. '+rank+' / '+spec.cap:'배우기'}</small></span></button>`;
+ }).join('');
+ let art=icon(t.art);
+ if(key==='width'||key==='claw'||key==='force'){
+  const size=skillEffect('width'),claws=skillEffect('claw');
+  art=`<span class="sample" style="--sample:${size*.24}%;--rim:${size*.24*claws/100}%"><i></i><i></i><i></i>${icon('coin')}</span>`;
+ }
+ return '<div class="between school"><strong>원하는 기술을 눌러보세요</strong>'+quantity('coin',G.res.coin)+'</div>'+
+ '<div class="training"><div class="demo">'+art+'</div><div class="txt"><div class="skillTitle">'+t.name+' '+tag(locked?'잠김':n?'Lv. '+n:'미습득')+'</div>'+
+ '<div class="values">'+before+(atMax?'':' <span>→</span> <strong>'+after+'</strong>')+'</div></div><div class="skillInfo">'+t.detail+'</div>'+
+ cost+(!locked&&!atMax&&fee>G.res.coin?'<small class="shortfall">'+money(fee-G.res.coin)+'코인 더 필요해요</small>':'')+'</div>'+
+ '<div class="skillsGrid">'+cards+'</div>'+
+ txt('각 기술은 코인으로 따로 강화해요. 배운 기술은 장착 없이 함께 적용돼요.');
+}
+function trainSkill(k){
+ if(scene!=='skills'||k!==selectedSkill||performance.now()-lastPaidAt<360)return;
+ if(!learnSkill(k))return;
+ lastPaidAt=performance.now();
+ save();refresh();sound('up');
+ show('skills');$('body').scrollTop=0;
+ const area=modal.querySelector('.training');
+ area.classList.add('learned');
+ area.setAttribute('role','status');
+}
 const maxLevel=()=>G.level>=99;
 function growthText(){
  const next=nextUnlock(G.level);
@@ -1569,12 +1845,12 @@ function upgradePanel(){
 }
 function unlockRow(q){
  const taken=q.lv<=G.level;
- let action=taken?(q.kind!=null?button('고르기','gotoKind',q.kind,'btn small soft'):q.go?go(q.go,q.go==='bag'?'가방':q.go==='types'?'고르기':'열기','btn small soft'):tag('해금')):icon('lock');
+ let action=taken?(q.ability?button('강화','skillLink',q.ability,'btn small soft'):q.kind!=null?button('고르기','gotoKind',q.kind,'btn small soft'):q.go?go(q.go,q.go==='bag'?'가방':q.go==='types'?'고르기':'열기','btn small soft'):tag('해금')):icon('lock');
  return row(icon(q.icon),tag('Lv. '+q.lv)+' '+q.name,q.desc,action,'mile '+(!taken?'later ':'')+(q.lv===nextUnlock(G.level)?.lv?'goldRow':''));
 }
 function growthView(){
  const past=unlocks.filter(q=>q.lv<=G.level).reverse(),future=unlocks.filter(q=>q.lv>G.level);
- return upgradePanel()+txt('코인을 써야 레벨이 올라요. 새 아이템은 해금할 때 한 개씩 가방에 들어와요.')+
+ return upgradePanel()+go('skills',icon('scraper')+'긁기 기술 강화','btn soft')+txt('코인을 써야 레벨이 올라요. 새 아이템은 해금할 때 한 개씩 가방에 들어와요.')+
  (past.length?'<div class="between"><strong>최근 해금</strong>'+tag(past.length+' / '+unlocks.length)+'</div>'+past.slice(0,2).map(unlockRow).join(''):'')+
  (future.length?'<div class="between"><strong>다음 해금</strong>'+tag('최대 Lv. 99')+'</div>'+future.map(unlockRow).join(''):'')+
  (past.length>2?'<strong>이전에 열린 기능</strong>'+past.slice(2).map(unlockRow).join(''):'');
@@ -1583,9 +1859,9 @@ let amount=3,kindPage=0,lastPaidAt=-1000;
 function bulkPanel(){
  const max=batchLimit(G.level);
  if(max<2)return '<div class="intro"><h3>Lv. 4에서 묶음 긁기 해금</h3>처음에는 3장, 성장하면 최대 100장까지 살 수 있어요.</div>'+go('growth','레벨 업 보기','btn wide');
- const {current,free,cost,ok}=quote(amount),t=types[G.kind];
+ const {current,free,cost,unit,ok}=quote(amount),t=types[G.kind];
  const presets=[...new Set([2,...batchSteps.filter(([l])=>l<=G.level).map(x=>x[1])])];
- return wallet()+'<div class="bundleCard">'+icon('stack')+'<div><small>한 번에 최대 '+max+'장</small><h3>'+t.name+' 복권 · '+formats[G.size].count+'칸</h3><b>한 장 100코인</b></div></div>'+
+ return wallet()+'<div class="bundleCard">'+icon('stack')+'<div><small>한 번에 최대 '+max+'장</small><h3>'+t.name+' 복권 · '+formats[G.size].count+'칸</h3><b>묶음 한 장 '+unit+'코인</b></div></div>'+
  '<div class="stepper">'+button('−','quantity',amount-1,'btn soft',amount<=2)+'<b>'+amount+'장</b>'+button('+','quantity',amount+1,'btn soft',amount>=max)+'</div>'+
  '<div class="presets">'+presets.map(n=>button(n+'장','quantity',n,'chip '+(amount===n?'checked':'').trim())).join('')+'</div>'+
  '<div class="bill">'+(current?'<div>이미 받은 '+types[G.card.kind].name+' 복권 <b>1장 포함</b></div>':'')+
@@ -1603,6 +1879,7 @@ function bulkResult(){
  const lines=[['기본 수입과 보너스',r.income],['당첨금 합계',r.prizes],['방패 환급',r.refund],['구매 비용',-r.cost]];
  return '<div class="winBanner">'+icon('awards')+'<div><strong>'+r.n+'장 중 '+r.wins+'장 당첨</strong><h3>'+(change>=0?'+':'')+money(change)+' 코인</h3><span>최고 당첨금 '+money(r.high)+'코인</span></div></div>'+
  '<div class="bill">'+lines.filter(([k,v])=>v||k!=='방패 환급').map(([key,n])=>'<div>'+key+'<b>'+quantity('coin',n)+'</b></div>').join('')+
+ (r.handCoins?'<div>수입에 포함된 손끝 보너스<b>'+quantity('coin',r.handCoins)+'</b></div>':'')+
  (Object.keys(r.loot).length?'<div>추가 보상<b>'+loot(r.loot)+'</b></div>':'')+(r.minutes?'<div>탐험 단축<b>최대 '+r.minutes+'분</b></div>':'')+
  '<div>현재 보유 코인<b>'+quantity('coin',G.res.coin)+'</b></div></div>'+
  button('다시 '+r.n+'장 긁기 '+quantity('coin',q.cost),'batchBuy',r.n,'btn wide',!q.ok)+
@@ -1688,6 +1965,7 @@ function confirmType(){
 function content(which){
  const d=G.day,s=G.stats;
  switch(which){
+ case 'skills':return techniqueView();
  case 'growth':return growthView();
  case 'batch':return bulkPanel();
  case 'batchResult':return bulkResult();
@@ -1725,7 +2003,7 @@ function content(which){
  case 'history':
   return (G.lastBatch?go('batchResult','지난 묶음 결과 보기','btn soft'):'')+txt('최근 30장의 결과를 보관해요. 수입과 당첨금은 별도로 지급돼요.')+
   (G.history.length?G.history.map(h=>row(icon(h.w<0?'ticket':h.w===0&&h.kind>=3?types[h.kind].symbol:prizes[h.w][0]),'No. '+h.no+' '+tag(h.paid?'100 코인':'무료'),
-   types[h.kind].name+' · '+formats[h.size].count+'칸 · '+h.at+'<br>'+[h.extra?'수입 +'+money(h.extra):'',h.refund?'환급 +100':'',h.roll?'주사위 '+h.roll+'배 추가':'',loot(h.loot)].filter(Boolean).join(' · '),
+   types[h.kind].name+' · '+formats[h.size].count+'칸 · '+h.at+'<br>'+[h.extra?'수입 +'+money(h.extra):'',h.handCoins?'손끝 +'+h.handCoins+' 포함':'',h.refund?'환급 +100':'',h.roll?'주사위 '+h.roll+'배 추가':'',loot(h.loot)].filter(Boolean).join(' · '),
    h.prize?quantity('coin',h.prize):tag('꽝'))).join(''):'<div class="empty">아직 완성한 복권이 없어요.</div>');
  case 'gacha':
   return wallet()+`<div class="machine"><span class="bubble">영웅 이상 확정까지 <b>${10-G.pity}회</b></span><div class="machineImg">${icon('gacha')}</div><div class="tinyCats">${[8,9,6].map(i=>cat(i,true)).join('')}</div></div>`+
@@ -1770,11 +2048,13 @@ function content(which){
  case 'guide':
   return [
   ['ticket','복권 긁기','은색 칸을 문지르거나 눌러서 열어요. 키보드는 Tab으로 이동한 뒤 Enter를 눌러요. 어느 위치든 같은 그림 3개가 나오면 당첨이에요.'],
+  ['scraper','긁기 기술','복권 아래 긁기 기술에서 원하는 기술을 코인으로 강화하세요. 스크래처 크기와 힘, 발톱은 문지를 때 적용돼요. 한 칸을 직접 누르면 충격파를 쓸 수 있어요.'],
+  ['flash','연쇄 번개와 손끝 보너스','배운 뒤 직접 연 칸만 충전되고 손끝 보너스가 쌓여요. 충격파나 번개로 열린 칸, 한 번에 긁기와 묶음으로 연 칸은 제외돼요.'],
   ['leaf','복권 고르기','복권 아래 왼쪽의 종류 버튼을 누르세요. 행운은 균형형, 체리는 높은 당첨 확률, 잭팟은 큰 상금이 특징이에요. 긁기 전에는 바로 바꾸고, 긁기 시작하면 다음 장부터 바뀌어요.'],
   ['crown','더 많은 칸과 더 큰 상금','집사 레벨이 오를 때마다 당첨금이 2%씩 올라요. 3레벨에는 9칸(+20%), 5레벨에는 12칸(+40%)이 열려요. 새 크기는 다음 장부터 적용되며 작은 크기도 다시 고를 수 있어요.'],
   ['coin','복권 한 장은 100코인','첫 장은 무료예요. 다음 복권은 무료 복권부터 사용해요. 코인이 모자라고 무료 복권이 없으면 한 장을 무료로 지원해요.'],
   ['up','코인으로 레벨 업','복권을 완성할 때마다 기본 수입을 받고 당첨금은 따로 더해져요. 화면 위 레벨 업에서 모은 코인을 써서 성장하세요. 긁기 시작한 복권은 해당 장의 레벨을 유지해요.'],
-  ['stack','더 빠르게 긁기','2레벨에 한 번에 긁기, 4레벨에 묶음 긁기가 열려요. 묶음은 진행 중인 한 장을 포함해 계산하고 미리 비용을 차감해요.'],
+  ['stack','더 빠르게 긁기','2레벨에 한 번에 긁기, 4레벨에 묶음 긁기가 열려요. 묶음은 진행 중인 한 장을 포함해 미리 계산해요. 묶음 긁기 기술을 강화하면 묶음으로 사는 복권만 할인돼요.'],
   ['star','99레벨까지 성장','6레벨부터 특별한 효과를 가진 복권과 아이템이 번갈아 열려요. 레벨 업 화면에 전체 일정이 있어요.'],
   ['gacha','나만의 냥이','보석으로 고양이를 뽑고 도감에서 한 마리와 동행하세요. 중복으로 얻은 황금 생선으로 강화할 수 있어요.'],
   ['cats','탐험 보내기','도감에서 냥이 탐험을 열어 보세요. 탐험을 마친 고양이가 보상을 가져와요.'],
@@ -1786,7 +2066,7 @@ function content(which){
   row(icon('paw'),'애니메이션',prefersReduce.matches?'기기의 동작 줄이기가 켜져 있어요.':'',button(G.motion?'켜짐':'꺼짐','motion','','btn '+(G.motion?'violet':'soft')))+
   '<div class="saveBox"><h3>저장 데이터</h3>'+txt(available?'이 브라우저에 자동으로 저장해요. 파일을 옮기거나 브라우저를 바꾸기 전에는 백업을 내려받으세요.':'자동 저장이 꺼져 있어요. 게임을 닫기 전에 백업을 내려받으세요.')+
   '<div class="dual">'+button('백업 저장','export','','btn violet')+button('불러오기','import','','btn soft')+'</div><input type="file" id="file" accept="application/json,.json" hidden></div>'+
-  go('reset','게임 초기화','dangerLink')+txt('냥냥복권 3.0 · 오프라인 게임');
+  go('reset','게임 초기화','dangerLink')+txt('냥냥복권 4.0 · 오프라인 게임');
  case 'restore':case 'reset':{
   const importing=which==='restore';
   return '<div class="intro"><h3>'+(importing?'백업으로 교체할까요?':'처음부터 다시 시작할까요?')+'</h3>'+
@@ -1814,9 +2094,9 @@ function show(name,keep=false){
  if(auto||blocks.some((b,i)=>b.busy&&!(G.card.open&(1<<i))))return;
  if(dayCheck()){save();chromeUI()}
  if(name==='types'&&!keep){draftKind=G.kind;draftSize=G.size;kindPage=Math.floor(draftKind/4)}
- if(name==='batch'&&!keep)amount=Math.max(2,Math.min(batchLimit(G.level),G.lastBatch?.n??Math.max(2,Math.min(batchLimit(G.level),Math.floor(G.res.coin/100)+G.res.ticket+Number(!completed(G.card))))));
+ if(name==='batch'&&!keep)amount=Math.max(2,Math.min(batchLimit(G.level),G.lastBatch?.n??Math.max(2,Math.min(batchLimit(G.level),Math.floor(G.res.coin/skillEffect('bulk'))+G.res.ticket+Number(!completed(G.card))))));
  const old=keep?$('body')?.scrollTop||0:0;
- clearNotice();scene=name;drag=null;
+ hideTool();clearNotice();scene=name;drag=null;
  const [art,title]=headings[name];
  const tabs=groups.find(g=>g.includes(name));
  modal.innerHTML=`<div class="sheet"><div class="sheetHeader"><h2 id="sheetTitle">${icon(art)}${title}</h2><button class="exit" aria-label="닫기" data-action="close" autofocus>${icon('close')}</button></div>${tabs?'<div class="tabs">'+tabs.map(t=>go(t,headings[t][1],t===name?'selected':'')).join('')+'</div>':''}<div id="body" class="body">${content(name)}</div></div>`;
@@ -1850,6 +2130,11 @@ function run(a,value){
  const n=Number(value);
  let msg='',reward=null,tone='click',next=scene,keep=true;
  switch(a){
+  case 'focusSkill':
+  case 'skillLink':
+   if(!Object.hasOwn(techniques,value))return;
+   selectedSkill=value;sound();show('skills');$('body').scrollTop=0;return;
+  case 'train':trainSkill(value);return;
   case 'levelup':changeLevel();return;
   case 'quantity':if(n>=2&&n<=batchLimit(G.level)){amount=n;show('batch',true)}return;
   case 'batchBuy':buyBatch(n);return;
